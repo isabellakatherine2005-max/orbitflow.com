@@ -3258,6 +3258,166 @@ html body #appScreen :is(.kpi-grid-4,.survey-kpi-grid){grid-template-columns:rep
 html body #appScreen :is(.results-grid,.results-grid-2,.dash-charts-row){grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+
+<!-- Refinamento visual da consulta CNPJ: somente CSS; preserva handlers, dados e funcionalidades -->
+<style id="cnpj-actions-refinement-20261201">
+/* Botões e menus da consulta CNPJ: dimensões, espaçamento e tipografia consistentes. */
+html body #page-cnpj .cnpj-result-toolbar{
+  gap:12px 18px;
+  margin-bottom:16px;
+  align-items:center;
+}
+html body #page-cnpj .cnpj-toolbar-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+}
+html body #page-cnpj .cnpj-action-btn,
+html body #page-cnpj .cnpj-export-menu > summary,
+html body #page-cnpj .cnpj-history-toggle,
+html body #page-cnpj .cnpj-extra-details > summary,
+html body #page-cnpj .cnpj-map-btn{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:40px;
+  height:40px;
+  padding:0 15px;
+  border:1px solid var(--border-2) !important;
+  border-radius:8px;
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  font-family:var(--font-body);
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1.2;
+  letter-spacing:0;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:none !important;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+html body #page-cnpj .cnpj-toolbar-actions > .cnpj-action-btn{min-width:143px;}
+html body #page-cnpj .cnpj-export-menu{position:relative;flex:0 0 auto;}
+html body #page-cnpj .cnpj-export-menu > summary{min-width:124px;list-style:none;}
+html body #page-cnpj .cnpj-export-menu > summary::-webkit-details-marker,
+html body #page-cnpj .cnpj-extra-details > summary::-webkit-details-marker{display:none;}
+html body #page-cnpj .cnpj-action-btn svg,
+html body #page-cnpj .cnpj-export-menu > summary svg{width:17px;height:17px;flex:0 0 17px;stroke-width:1.9;}
+html body #page-cnpj .cnpj-history-toggle{min-width:118px;}
+html body #page-cnpj .cnpj-side-panel-head{gap:12px;}
+html body #page-cnpj .cnpj-side-panel-title{min-width:0;line-height:1.35;}
+html body #page-cnpj .cnpj-extra-details{margin-top:16px;padding-top:14px;}
+html body #page-cnpj .cnpj-extra-details > summary{
+  width:max-content;
+  max-width:100%;
+  min-width:218px;
+  justify-content:flex-start;
+  padding:0 13px;
+  background:var(--primary-dim) !important;
+  border-color:rgba(186,145,0,.35) !important;
+  color:var(--text) !important;
+}
+html body #page-cnpj .cnpj-extra-details > summary > span{
+  display:inline-grid;
+  place-items:center;
+  width:20px;height:20px;
+  flex:0 0 20px;
+  border-radius:5px;
+  background:#f6be00;
+  color:#222;
+  font-size:16px;
+  font-weight:500;
+  line-height:1;
+}
+html body #page-cnpj .cnpj-extra-details[open] > summary > span{font-size:0;}
+html body #page-cnpj .cnpj-extra-details[open] > summary > span::before{content:'−';font-size:17px;}
+html body #page-cnpj .cnpj-map-btn{width:max-content;min-height:38px;height:38px;font-size:12px !important;}
+html body #page-cnpj .cnpj-action-btn:hover,
+html body #page-cnpj .cnpj-export-menu > summary:hover,
+html body #page-cnpj .cnpj-history-toggle:hover,
+html body #page-cnpj .cnpj-map-btn:hover{
+  background:var(--surface-2) !important;
+  border-color:#d5a000 !important;
+  color:var(--text) !important;
+}
+html body #page-cnpj .cnpj-extra-details > summary:hover{
+  background:#ffe59a !important;
+  border-color:#d5a000 !important;
+}
+html body #page-cnpj .cnpj-export-menu[open] > summary{
+  background:var(--surface-2) !important;
+  border-color:#d5a000 !important;
+}
+html body #page-cnpj .cnpj-export-pop{
+  top:calc(100% + 7px);
+  min-width:178px;
+  padding:5px;
+  border-radius:9px;
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+html body #page-cnpj .cnpj-export-pop button{
+  display:flex;
+  align-items:center;
+  min-height:38px;
+  padding:9px 12px;
+  border-radius:6px;
+  font-size:12.5px;
+  font-weight:550;
+  color:var(--text);
+}
+html body #page-cnpj .cnpj-export-pop button:hover{
+  background:var(--primary-dim);
+  color:var(--text);
+}
+html body #page-cnpj .cnpj-history-item{gap:9px;min-width:0;}
+html body #page-cnpj .cnpj-history-cnpj,
+html body #page-cnpj .cnpj-history-company{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+html body #page-cnpj .cnpj-history-meta{min-width:74px;}
+html body #page-cnpj :is(button,summary,a).cnpj-action-btn:focus-visible,
+html body #page-cnpj .cnpj-export-menu > summary:focus-visible,
+html body #page-cnpj .cnpj-extra-details > summary:focus-visible,
+html body #page-cnpj .cnpj-history-toggle:focus-visible,
+html body #page-cnpj .cnpj-map-btn:focus-visible{
+  outline:2px solid #d7a500 !important;
+  outline-offset:3px;
+}
+@media(max-width:1080px){
+  html body #page-cnpj .cnpj-result-toolbar{align-items:flex-start;}
+  html body #page-cnpj .cnpj-toolbar-actions{justify-content:flex-start;}
+}
+@media(max-width:680px){
+  html body #page-cnpj .cnpj-result-toolbar{gap:12px;}
+  html body #page-cnpj .cnpj-toolbar-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+  html body #page-cnpj .cnpj-toolbar-actions > .cnpj-action-btn,
+  html body #page-cnpj .cnpj-export-menu,
+  html body #page-cnpj .cnpj-export-menu > summary{width:100%;min-width:0;}
+  html body #page-cnpj .cnpj-side-panel-head{flex-wrap:wrap;}
+  html body #page-cnpj .cnpj-extra-details > summary{width:100%;min-width:0;}
+  html body #page-cnpj .cnpj-export-pop{right:0;}
+}
+@media(max-width:370px){
+  html body #page-cnpj .cnpj-toolbar-actions{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #page-cnpj .cnpj-action-btn,
+  html body #page-cnpj .cnpj-export-menu > summary,
+  html body #page-cnpj .cnpj-history-toggle{transition:none;}
+}
+</style>
+
 </head>
 <body>
 <!-- ═══════════════ AUTH ═══════════════ -->
@@ -5286,10 +5446,12 @@ async function exportarPDF() {
     let y = 0;
     const pdf   = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true });
     const pageH = 297;
+    // Paleta corporativa exclusiva do PDF. Não altera as cores do painel nem os dados.
     const C = {
-      bg:[255,255,255], primary:[91,82,214], accent:[0,168,128], danger:[217,48,37],
-      warning:[224,146,10], text:[15,23,42], muted:[100,116,139], border:[226,232,240],
-      success_bg:[240,253,250], fail_bg:[254,242,242]
+      bg:[255,255,255], primary:[37,55,75], accent:[66,101,99], danger:[136,82,84],
+      warning:[100,115,133], text:[31,44,59], muted:[103,117,132], border:[222,228,234],
+      success_bg:[245,247,249], fail_bg:[247,248,250], card_bg:[249,250,251],
+      row_mark:[186,197,208], header_bg:[240,243,246]
     };
     function addPage()    { pdf.addPage(); y = margin; }
     function checkY(n)    { if (y + n > pageH - 10) addPage(); }
@@ -5301,7 +5463,7 @@ async function exportarPDF() {
       if (stroke) { pdf.setDrawColor(...stroke); pdf.setLineWidth(.3); pdf.rect(x,ry,w,h,'S'); }
     }
 
-    pdf.setFillColor(...C.primary); pdf.rect(0,0,pdfW,1.5,'F');
+    pdf.setFillColor(...C.primary); pdf.rect(0,0,pdfW,1,'F');
     y = 10;
     setFont(18,'bold',C.primary); pdf.text('Orbit', margin, y);
     setFont(8,'normal',C.muted);  pdf.text('Analytics · Enterprise Edition', margin+22, y);
@@ -5312,7 +5474,7 @@ async function exportarPDF() {
     setFont(9,'normal',C.muted); pdf.text(`Empresa: ${comp}   |   Campanha: ${camp}`, margin, y); y += 9;
 
     const bannerBg   = taxaNum > 70 ? C.success_bg : C.fail_bg;
-    const bannerText = taxaNum > 70 ? C.accent : C.danger;
+    const bannerText = C.primary;
     checkY(18);
     rect(margin, y, colW, 16, bannerBg, C.border);
     setFont(7,'bold',bannerText); pdf.text(insightLabel.toUpperCase(), margin+3, y+5);
@@ -5325,10 +5487,10 @@ async function exportarPDF() {
     [[C.primary,'TOTAL',total,''],[C.accent,'SUCESSO',sucesso,((sucesso/total)*100).toFixed(1)+'%'],[C.danger,'FALHA',falha,((falha/total)*100).toFixed(1)+'%']]
       .forEach(([col,lbl,val,sub],i) => {
         const kx = margin + i*(kpiW+2);
-        rect(kx,y,kpiW,20,[248,250,252],C.border);
-        pdf.setFillColor(...col); pdf.rect(kx,y+19.5,kpiW,.8,'F');
+        rect(kx,y,kpiW,20,C.card_bg,C.border);
+        pdf.setFillColor(...C.border); pdf.rect(kx,y+19.5,kpiW,.5,'F');
         setFont(6,'bold',C.muted);  pdf.text(lbl, kx+3, y+5.5);
-        setFont(13,'bold',col);     pdf.text(String(val), kx+3, y+14);
+        setFont(13,'bold',C.primary); pdf.text(String(val), kx+3, y+14);
         if (sub) { setFont(7,'normal',C.muted); pdf.text(sub, kx+3, y+18.5); }
       });
     y += 26;
@@ -5336,20 +5498,20 @@ async function exportarPDF() {
     checkY(34);
     setFont(10,'bold',C.text); pdf.text('Funil de Conversão', margin, y); y += 5;
     const fW = (colW-4)/3;
-    [C.accent,C.primary,C.warning].forEach((col,i) => {
+    [C.primary,C.primary,C.primary].forEach((col,i) => {
       const fx = margin + i*(fW+2);
       const f  = funil[i];
-      rect(fx,y,fW,20,[248,250,252],C.border);
+      rect(fx,y,fW,20,C.card_bg,C.border);
       setFont(6,'bold',C.muted);  pdf.text(f.label.toUpperCase(), fx+3, y+5);
       setFont(13,'bold',col);     pdf.text(String(f.val), fx+3, y+14);
       setFont(7,'normal',C.muted);pdf.text(f.sub, fx+3, y+18.5);
-      if (i<2) { setFont(9,'normal',C.muted); pdf.text('→', fx+fW+.3, y+12); }
+      if (i<2) { setFont(8,'normal',C.muted); pdf.text('>', fx+fW+.4, y+12); }
     });
     y += 27;
 
     checkY(10);
     setFont(10,'bold',C.text); pdf.text('Distribuição de Status', margin, y); y += 5;
-    rect(margin,y,colW,7,[241,245,249],C.border);
+    rect(margin,y,colW,7,C.header_bg,C.border);
     setFont(6.5,'bold',C.muted);
     pdf.text('STATUS', margin+3, y+4.5);
     pdf.text('QTDE', margin+colW*.64, y+4.5);
@@ -5357,11 +5519,11 @@ async function exportarPDF() {
     y += 7;
     statusItems.forEach((item,i) => {
       checkY(8);
-      rect(margin, y, colW, 7.5, i%2===0?[255,255,255]:[248,250,252], C.border);
-      pdf.setFillColor(...(item.ok ? C.accent : C.danger));
-      pdf.rect(margin, y, 2.5, 7.5, 'F');
+      rect(margin, y, colW, 7.5, i%2===0?C.bg:C.card_bg, C.border);
+      pdf.setFillColor(...C.row_mark);
+      pdf.rect(margin, y, 1.1, 7.5, 'F');
       setFont(7.5,'normal',C.text);             pdf.text(item.label, margin+5, y+5);
-      setFont(7.5,'bold', item.ok?C.accent:C.danger); pdf.text(String(item.n), margin+colW*.64, y+5);
+      setFont(7.5,'bold',C.primary);          pdf.text(String(item.n), margin+colW*.64, y+5);
       setFont(7.5,'normal',C.muted);            pdf.text(pct(item.n,total), margin+colW*.8, y+5);
       y += 7.5;
     });
@@ -5370,15 +5532,15 @@ async function exportarPDF() {
     checkY(26);
     setFont(10,'bold',C.text); pdf.text('Principal Gargalo', margin, y); y += 5;
     rect(margin,y,colW,12,C.fail_bg,C.border);
-    pdf.setFillColor(...C.danger); pdf.rect(margin,y,2.5,12,'F');
-    setFont(6,'bold',C.danger); pdf.text('PRINCIPAL GARGALO', margin+5, y+4.5);
+    pdf.setFillColor(...C.primary); pdf.rect(margin,y,1.2,12,'F');
+    setFont(6,'bold',C.muted); pdf.text('PRINCIPAL GARGALO', margin+5, y+4.5);
     setFont(9,'bold',C.text);   pdf.text(gargalo, margin+5, y+9.5);
     y += 17;
 
     const tp = pdf.internal.getNumberOfPages();
     for (let i=1; i<=tp; i++) {
       pdf.setPage(i);
-      pdf.setFillColor(...C.primary); pdf.rect(0, pageH-1.5, pdfW, 1.5, 'F');
+      pdf.setFillColor(...C.primary); pdf.rect(0, pageH-1, pdfW, 1, 'F');
       setFont(7,'normal',C.muted);
       pdf.text(`Orbit Analytics · Relatório confidencial · Pág. ${i}/${tp}`, pdfW/2, pageH-5, {align:'center'});
     }
