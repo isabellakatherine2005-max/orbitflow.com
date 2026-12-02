@@ -3418,6 +3418,130 @@ html body #page-cnpj .cnpj-map-btn:focus-visible{
 }
 </style>
 
+<style id="ovd-campaign-planner-v2">
+/* Campaign planner: all selectors scoped to the module. */
+#page-campaigns{--cg-yellow:#f6be00;--cg-line:var(--border,#e1e4e8);--cg-muted:var(--text-muted,#697384);--cg-ink:var(--text,#1e232a);--cg-surface:var(--surface,#fff);--cg-soft:var(--surface-2,#f7f8fa);color:var(--cg-ink)}
+#page-campaigns .cg-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#page-campaigns .cg-eyebrow{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cg-muted);margin-bottom:5px}
+#page-campaigns .cg-intro h2{font-size:23px;line-height:1.25;font-weight:700;letter-spacing:-.025em;margin:0 0 6px}
+#page-campaigns .cg-intro p{font-size:12px;color:var(--cg-muted);line-height:1.65;max-width:680px;margin:0}
+#page-campaigns .cg-pill{display:inline-flex;align-items:center;font-size:10px;font-weight:650;line-height:1.4;border:1px solid var(--cg-line);border-radius:5px;padding:6px 9px;white-space:normal;background:var(--cg-soft)}
+#page-campaigns .cg-pill-yellow{background:#fff8de;border-color:#efdc97;color:#674f00}
+#page-campaigns .cg-panel{min-width:0;max-width:100%;border:1px solid var(--cg-line);border-radius:9px;background:var(--cg-surface);padding:18px;margin-bottom:14px}
+#page-campaigns .cg-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+#page-campaigns .cg-section-title{display:flex;align-items:center;gap:10px;min-width:0}
+#page-campaigns h3{font-size:13px;font-weight:700;line-height:1.5;margin:0;color:var(--cg-ink)}
+#page-campaigns .cg-step{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:0 0 25px;border-radius:5px;background:#fff6d7;color:#715900;font-size:11px;font-weight:700}
+#page-campaigns .cg-muted{font-size:11px;color:var(--cg-muted);line-height:1.65;margin:0;overflow-wrap:anywhere}
+#page-campaigns .cg-import-grid{display:grid;grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.4fr);gap:12px;align-items:end}
+#page-campaigns .cg-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#page-campaigns .cg-field>label{font-size:11px;font-weight:650;line-height:1.4;color:var(--cg-ink)}
+#page-campaigns .cg-input{display:block;width:100%;max-width:100%;min-width:0;min-height:39px;padding:9px 10px;font-size:12px;line-height:1.5;border:1px solid var(--border-2,var(--cg-line));border-radius:6px;color:var(--cg-ink);background:var(--cg-surface);font-family:inherit;outline:none;box-sizing:border-box}
+#page-campaigns .cg-input:focus{border-color:#b6961f;box-shadow:0 0 0 3px rgba(246,190,0,.14)}
+#page-campaigns .cg-input:disabled{background:var(--cg-soft);color:var(--cg-muted);cursor:not-allowed;opacity:.8}
+#page-campaigns .cg-upload{position:relative;display:flex;align-items:center;gap:10px;min-height:39px;padding:9px 12px;border:1px dashed var(--border-2,var(--cg-line));border-radius:6px;background:var(--cg-soft);cursor:pointer;overflow:hidden;font-size:11px}
+#page-campaigns .cg-upload svg{flex:0 0 20px;color:var(--cg-muted)}
+#page-campaigns .cg-upload span{overflow:hidden;display:block;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+#page-campaigns .cg-upload input,#page-campaigns .cg-file-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+#page-campaigns .cg-upload.has-file{border-style:solid;border-color:#c5a636;background:#fffcf1}
+#page-campaigns .cg-upload:focus-within,#page-campaigns .cg-file-button:focus-within{outline:2px solid #b6961f;outline-offset:2px}
+#page-campaigns .cg-upload:has(input:disabled){cursor:not-allowed;opacity:.65}
+#page-campaigns .cg-upload input:disabled{cursor:not-allowed}
+#page-campaigns .cg-help{font-size:10px;line-height:1.7;color:var(--cg-muted);margin:9px 0 0;overflow-wrap:anywhere}
+#page-campaigns .cg-help strong{font-weight:650;color:var(--cg-ink)}
+#page-campaigns .cg-help-top{margin:0 0 12px}
+#page-campaigns .cg-settings{display:grid;grid-template-columns:140px 140px minmax(0,1fr) minmax(200px,1.1fr);gap:13px;margin-top:17px;padding-top:16px;border-top:1px solid var(--cg-line);align-items:start}
+#page-campaigns .cg-field-note{font-size:9px;line-height:1.6;color:var(--cg-muted)}
+#page-campaigns .cg-redistribution{padding-top:2px;min-width:0}
+#page-campaigns .cg-check{display:flex;align-items:flex-start;gap:8px;font-size:11px;font-weight:650;line-height:1.55;cursor:pointer}
+#page-campaigns .cg-check input{width:15px;height:15px;flex:0 0 15px;margin:1px 0 0;accent-color:#d2a400}
+#page-campaigns .cg-redistribution p{font-size:10px;line-height:1.65;color:var(--cg-muted);margin:7px 0 0 23px}
+#page-campaigns .cg-redistribution strong{font-weight:650;color:var(--cg-ink)}
+#page-campaigns .cg-import-footer{display:flex;align-items:center;gap:15px;margin-top:17px}
+#page-campaigns .cg-import-footer p{max-width:640px;font-size:10px;line-height:1.7;color:var(--cg-muted);margin:0}
+#page-campaigns .cg-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-height:35px;padding:8px 12px;border:1px solid var(--border-2,var(--cg-line));border-radius:6px;background:var(--cg-surface);color:var(--cg-ink);font:600 11px/1.45 var(--font-body,sans-serif);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;white-space:normal;text-align:center;box-sizing:border-box;box-shadow:none}
+#page-campaigns .cg-button:hover:not(:disabled){background:var(--cg-soft);border-color:#bd9d2d}
+#page-campaigns .cg-button:focus-visible{outline:2px solid #b6961f;outline-offset:3px}
+#page-campaigns .cg-button:disabled{opacity:.45;cursor:not-allowed}
+#page-campaigns .cg-primary{background:var(--cg-yellow);color:#222;border-color:var(--cg-yellow);font-weight:700}
+#page-campaigns .cg-primary:hover:not(:disabled){background:#ffcd28;border-color:#ffcd28}
+#page-campaigns .cg-import-footer .cg-button{flex:0 0 auto;min-height:39px;padding:10px 17px}
+#page-campaigns .cg-button-muted{color:var(--cg-muted)}
+#page-campaigns .cg-small{min-height:29px;padding:5px 9px;font-size:10px}
+#page-campaigns .cg-full{display:flex;width:100%;margin-top:13px}
+#page-campaigns .cg-status{margin-top:14px;border:1px solid var(--cg-line);background:var(--cg-soft);border-radius:6px;padding:11px 12px;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+#page-campaigns .cg-source-details{border-top:1px solid var(--cg-line);padding-top:12px;margin-top:16px}
+#page-campaigns details>summary{font-size:10px;font-weight:600;color:var(--cg-muted);cursor:pointer;line-height:1.6}
+#page-campaigns details>summary:focus-visible{outline:2px solid #b6961f;outline-offset:3px}
+#page-campaigns .cg-source-list{padding-top:9px;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+#page-campaigns .cg-source-list>*+*{margin-top:8px}
+#page-campaigns .cg-source-list .cg-source-item{padding:9px 11px;background:var(--cg-soft);border:1px solid var(--cg-line);border-radius:5px}
+#page-campaigns .cg-source-list small{display:block;color:var(--cg-muted);font-size:10px}
+#page-campaigns .cg-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#page-campaigns .cg-kpi{min-width:0;background:var(--cg-surface);padding:13px 12px;border:1px solid var(--cg-line);border-radius:7px}
+#page-campaigns .cg-kpi-highlight{border-top:3px solid var(--cg-yellow);padding-top:11px;background:#fffcf3}
+#page-campaigns .cg-kpi-label{font-size:10px;line-height:1.5;color:var(--cg-muted);font-weight:600;min-height:30px}
+#page-campaigns .cg-kpi-value{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;letter-spacing:-.03em;color:var(--cg-ink);margin:4px 0;overflow-wrap:anywhere}
+#page-campaigns .cg-kpi-note{font-size:9px;line-height:1.6;color:var(--cg-muted)}
+#page-campaigns .cg-day-toolbar{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-bottom:13px}
+#page-campaigns .cg-day-controls{display:flex;align-items:center;gap:7px;flex:0 0 315px;max-width:100%;min-width:0}
+#page-campaigns .cg-day-controls select{min-height:35px;padding:7px 9px;font-size:11px}
+#page-campaigns .cg-arrow{font-size:22px;min-height:35px;width:34px;flex:0 0 34px;padding:0;line-height:1}
+#page-campaigns .cg-table-wrap{width:100%;max-width:100%;overflow:auto;border:1px solid var(--cg-line);border-radius:6px;overscroll-behavior:contain}
+#page-campaigns .cg-table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.55;background:var(--cg-surface)}
+#page-campaigns .cg-table th{font-weight:650;color:var(--cg-muted);background:var(--cg-soft);text-align:left;vertical-align:middle;padding:10px 11px;border-bottom:1px solid var(--cg-line);white-space:nowrap}
+#page-campaigns .cg-table td{padding:10px 11px;border-bottom:1px solid var(--cg-line);vertical-align:middle}
+#page-campaigns .cg-table tbody tr:last-child td{border-bottom:0}
+#page-campaigns .cg-table tbody tr:nth-child(even) td{background:var(--cg-soft)}
+#page-campaigns .cg-table tbody tr.is-selected td,#page-campaigns .cg-table tbody tr.active td{background:#fff8df;color:#473b11}
+#page-campaigns .cg-table .cg-empty{text-align:center;color:var(--cg-muted);padding:27px 18px;white-space:normal}
+#page-campaigns .cg-plan-table{min-width:690px;font-variant-numeric:tabular-nums}
+#page-campaigns .cg-plan-table th:not(:first-child):not(:last-child),#page-campaigns .cg-plan-table td:not(:first-child):not(:last-child){text-align:right}
+#page-campaigns .cg-plan-table td:first-child{min-width:113px}
+#page-campaigns .cg-plan-table td:last-child{min-width:132px}
+#page-campaigns .cg-plan-table td small{display:block;margin-top:2px;font-size:9px;line-height:1.5;color:var(--cg-muted)}
+#page-campaigns .cg-plan-wrap{max-height:360px}
+#page-campaigns .cg-table thead th{position:sticky;top:0;z-index:1}
+#page-campaigns .cg-plan-table button{font:inherit;border:0;color:inherit;background:transparent;padding:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#page-campaigns .cg-plan-table button:focus-visible{outline:2px solid #b6961f;outline-offset:2px}
+#page-campaigns .cg-two-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+#page-campaigns .cg-two-columns>.cg-panel{min-width:0;margin-bottom:14px}
+#page-campaigns .cg-output-list{border-top:1px solid var(--cg-line)}
+#page-campaigns .cg-group-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--cg-line);font-size:11px;line-height:1.6}
+#page-campaigns .cg-group-row strong{font-size:11px;font-weight:650}
+#page-campaigns .cg-group-row small,#page-campaigns .cg-group-meta{display:block;font-size:9px;color:var(--cg-muted);margin-top:2px;line-height:1.5}
+#page-campaigns .cg-count{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-campaigns .cg-output-list .status-row{gap:10px;flex-wrap:wrap;font-size:11px;padding:10px 0}
+#page-campaigns .cg-output-list .status-row .status-name-txt{flex:1 1 145px}
+#page-campaigns .cg-preview-heading{align-items:center}
+#page-campaigns .cg-preview-select{flex:0 1 200px;min-width:0;max-width:100%}
+#page-campaigns .cg-preview-select .cg-input{min-height:34px;font-size:10px;padding:7px 9px}
+#page-campaigns .cg-preview-wrap{max-height:275px}
+#page-campaigns #campaignPreviewTable{min-width:405px}
+#page-campaigns #campaignPreviewTable th,#page-campaigns #campaignPreviewTable td{font-size:10px;padding:9px 10px}
+#page-campaigns #campaignPreviewTable td:first-child,#page-campaigns #campaignPreviewTable td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+#page-campaigns .cg-rules{margin-top:13px;padding-top:11px;border-top:1px solid var(--cg-line)}
+#page-campaigns .cg-rules dl{font-size:10px;line-height:1.65;padding-top:9px}
+#page-campaigns .cg-rules dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;margin-bottom:6px}
+#page-campaigns .cg-rules dt{color:var(--cg-muted)}
+#page-campaigns .cg-rules dd{margin:0}
+#page-campaigns .cg-review-list{font-size:11px;line-height:1.65}
+#page-campaigns .cg-review-list .status-row{border-bottom:1px solid var(--cg-line);padding:7px 0;min-height:0}
+#page-campaigns .cg-review-list .status-name-txt{font-size:10px}
+#page-campaigns .cg-review-list .status-num{font-size:11px;font-variant-numeric:tabular-nums}
+#page-campaigns .cg-continuity-actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0}
+#page-campaigns .cg-file-button{overflow:hidden}
+#page-campaigns .cg-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[data-theme="dark"] #page-campaigns .cg-kpi-highlight,[data-theme="dark"] #page-campaigns .cg-upload.has-file{background:#2c2714}
+#page-campaigns .is-loading{cursor:wait}
+#page-campaigns .is-loading::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:cgSpin .8s linear infinite}
+@keyframes cgSpin{to{transform:rotate(360deg)}}
+@media(max-width:1200px){#page-campaigns .cg-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}#page-campaigns .cg-kpi-label{min-height:0}#page-campaigns .cg-settings{grid-template-columns:115px 115px minmax(0,1fr)}#page-campaigns .cg-redistribution{grid-column:1/-1;display:flex;align-items:flex-start;gap:15px;padding-top:1px}#page-campaigns .cg-redistribution p{margin:0;max-width:470px}#page-campaigns .cg-check{flex:0 0 225px}}
+@media(max-width:760px){#page-campaigns .cg-two-columns{grid-template-columns:minmax(0,1fr);gap:0}#page-campaigns .cg-import-grid{grid-template-columns:minmax(0,1fr) 100px}#page-campaigns .cg-upload-field{grid-column:1/-1}#page-campaigns .cg-day-toolbar{flex-direction:column;align-items:flex-start}#page-campaigns .cg-day-controls{flex-basis:auto;width:100%;max-width:390px}#page-campaigns .cg-panel{padding:15px}#page-campaigns .cg-intro h2{font-size:21px}}
+@media(max-width:500px){#page-campaigns .cg-intro{gap:10px}#page-campaigns .cg-panel{padding:13px}#page-campaigns .cg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#page-campaigns .cg-kpi{padding:11px 10px}#page-campaigns .cg-kpi-highlight{padding-top:9px}#page-campaigns .cg-kpi-label{font-size:9px}#page-campaigns .cg-kpi-value{font-size:23px}#page-campaigns .cg-settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}#page-campaigns .cg-settings>.cg-field:nth-child(3){grid-column:1/-1}#page-campaigns .cg-redistribution{display:block}#page-campaigns .cg-redistribution p{margin:7px 0 0 23px}#page-campaigns .cg-import-footer{display:block}#page-campaigns .cg-import-footer .cg-button{width:100%}#page-campaigns .cg-import-footer p{margin-top:9px}#page-campaigns .cg-section-heading{gap:9px;margin-bottom:12px}#page-campaigns .cg-preview-select{flex-basis:100%}#page-campaigns .cg-continuity-actions .cg-button{flex:1 1 120px}#page-campaigns .cg-group-row{gap:8px;font-size:10px}#page-campaigns .cg-input{font-size:12px}#page-campaigns .cg-import-grid{grid-template-columns:minmax(0,1fr) 78px;gap:9px}}
+@media(prefers-reduced-motion:reduce){#page-campaigns .cg-button{transition:none}#page-campaigns .is-loading::before{animation:none}}
+
+</style>
 </head>
 <body>
 <!-- ═══════════════ AUTH ═══════════════ -->
@@ -3788,128 +3912,161 @@ html body #page-cnpj .cnpj-map-btn:focus-visible{
 </div>
 </div>
 </div>
-<!-- ══ GERADOR DE CAMPANHAS ══ -->
+<!-- GERADOR DE CAMPANHAS — PLANEJAMENTO SEMANAL -->
 <div class="page" id="page-campaigns">
-<div class="card" style="margin-bottom:1.2rem">
-<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-<div>
-<h3 class="section-title" style="margin-bottom:.35rem">Gerador de Listas para Disparo</h3>
-<p style="font-size:.8rem;color:var(--text-muted)">Carregue uma única base. O sistema separa automaticamente OSTEN/DISMATAL e INTERNO/EXTERNO e gera somente as 3 colunas finais do disparo.</p>
+  <div class="cg-intro">
+    <div>
+      <div class="cg-eyebrow">Base semanal • cinco grupos de disparo</div>
+      <h2>Gerador de Campanhas</h2>
+      <p>Organize a semana em lotes diários equilibrados para Osten, Dismatal e Vonder.</p>
+    </div>
+    <span class="cg-pill cg-pill-yellow">Até 2.000 contatos por dia</span>
+  </div>
+
+  <section class="cg-panel" aria-labelledby="cgImportTitle">
+    <div class="cg-section-heading">
+      <div class="cg-section-title"><span class="cg-step" aria-hidden="true">1</span><h3 id="cgImportTitle">Importar e planejar</h3></div>
+      <span class="cg-muted">Processamento no navegador</span>
+    </div>
+    <div class="cg-import-grid">
+      <div class="cg-field">
+        <label for="campGenName">Nome da campanha</label>
+        <input class="cg-input" id="campGenName" type="text" maxlength="120" placeholder="Ex.: Live Shop Grandes Marcas" autocomplete="off"/>
+      </div>
+      <div class="cg-field">
+        <label for="campGenLot">Lote inicial</label>
+        <input class="cg-input" id="campGenLot" type="text" inputmode="numeric" maxlength="6" placeholder="001" value="001" autocomplete="off"/>
+      </div>
+      <div class="cg-field cg-upload-field">
+        <label for="campaignFile">Bases de clientes</label>
+        <label class="cg-upload" id="campaignFileLabel">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 15v5h16v-5"/></svg>
+          <span id="campaignFileTxt">Selecionar XLS, XLSX ou CSV</span>
+          <input id="campaignFile" type="file" multiple accept=".csv,.xlsx,.xls" aria-label="Selecionar uma ou mais bases de clientes"/>
+        </label>
+      </div>
+    </div>
+    <p class="cg-help">Selecione juntas as bases das três divisões ou uma base consolidada. Colunas: CNPJ, filial/divisão, nome e WhatsApp/telefone. Canal é necessário para Osten e Dismatal; faturamento é opcional.</p>
+
+    <div class="cg-settings">
+      <div class="cg-field">
+        <label for="campDailyLimit">Limite diário</label>
+        <input class="cg-input" id="campDailyLimit" type="number" min="1" max="2000" step="1" value="2000"/>
+        <span class="cg-field-note">Máximo de 2.000 contatos</span>
+      </div>
+      <div class="cg-field">
+        <label for="campTarget">Meta por grupo</label>
+        <input class="cg-input" id="campTarget" type="number" min="1" max="500" step="1" value="400"/>
+        <span class="cg-field-note">Padrão: 400 × 5 grupos</span>
+      </div>
+      <div class="cg-field">
+        <label for="campPriority">Prioridade dos contatos</label>
+        <select class="cg-input" id="campPriority">
+          <option value="revenue">Maior faturamento</option>
+          <option value="order">Ordem da base</option>
+        </select>
+        <span class="cg-field-note">Sem valor, mantém a ordem original</span>
+      </div>
+      <div class="cg-redistribution">
+        <label class="cg-check" for="campRedistribute"><input id="campRedistribute" type="checkbox" checked/><span>Redistribuir vagas disponíveis</span></label>
+        <p>Se faltar contato em um grupo, os demais podem receber mais, até <strong>500 por grupo/dia</strong> e por CSV.</p>
+      </div>
+    </div>
+
+    <div class="cg-import-footer">
+      <button class="cg-button cg-primary" type="button" id="btnProcessCampaign" onclick="processCampaignFile()">Gerar planejamento</button>
+      <p>A classificação vem antes da seleção diária para equilibrar os grupos. Para trocar a base ou as regras de um plano ativo, limpe o processamento.</p>
+    </div>
+    <div class="cg-status" id="campaignStatus" role="status" aria-live="polite" style="display:none"></div>
+    <details class="cg-source-details">
+      <summary>Arquivos e abas reconhecidos</summary>
+      <div id="campaignSourcesList" class="cg-source-list"><p class="cg-muted">Os arquivos aparecerão aqui após o processamento.</p></div>
+    </details>
+  </section>
+
+  <div class="cg-kpis" aria-label="Resumo do processamento">
+    <div class="cg-kpi"><div class="cg-kpi-label">Importados</div><div class="cg-kpi-value" id="camp-total">0</div><div class="cg-kpi-note">Linhas das bases recebidas</div></div>
+    <div class="cg-kpi"><div class="cg-kpi-label">Válidos únicos</div><div class="cg-kpi-value" id="camp-valid">0</div><div class="cg-kpi-note">Contatos no planejamento</div></div>
+    <div class="cg-kpi cg-kpi-highlight"><div class="cg-kpi-label">No dia selecionado</div><div class="cg-kpi-value" id="camp-ok">0</div><div class="cg-kpi-note">Distribuídos entre os cinco grupos</div></div>
+    <div class="cg-kpi"><div class="cg-kpi-label">Pendentes em outros dias</div><div class="cg-kpi-value" id="camp-pend">0</div><div class="cg-kpi-note">Ainda não exportados</div></div>
+    <div class="cg-kpi"><div class="cg-kpi-label">Em revisão</div><div class="cg-kpi-value" id="camp-review">0</div><div class="cg-kpi-note">Dados inválidos ou duplicados</div></div>
+    <div class="cg-kpi"><div class="cg-kpi-label">Exportados</div><div class="cg-kpi-value" id="camp-exported">0</div><div class="cg-kpi-note">Geração de arquivo registrada</div></div>
+  </div>
+
+  <section class="cg-panel" aria-labelledby="cgPlanTitle">
+    <div class="cg-section-heading">
+      <div class="cg-section-title"><span class="cg-step" aria-hidden="true">2</span><div><h3 id="cgPlanTitle">Planejamento dos dias</h3><p class="cg-muted" id="campPlanName">Nenhuma campanha processada</p></div></div>
+      <button class="cg-button" type="button" id="btnCampaignPlan" onclick="exportCampaignPlanCsv()" disabled>Exportar planejamento</button>
+    </div>
+    <div class="cg-day-toolbar">
+      <div class="cg-day-controls">
+        <button class="cg-button cg-arrow" type="button" id="campPrevDay" aria-label="Selecionar dia anterior" onclick="changeCampaignDay(-1)" disabled>‹</button>
+        <label class="cg-sr-only" for="campDaySelect">Dia do planejamento</label>
+        <select class="cg-input" id="campDaySelect" onchange="selectCampaignDay(this.value)" disabled><option value="0">Aguardando planejamento</option></select>
+        <button class="cg-button cg-arrow" type="button" id="campNextDay" aria-label="Selecionar próximo dia" onclick="changeCampaignDay(1)" disabled>›</button>
+      </div>
+      <p id="campDaySummary" class="cg-muted">Os contatos que excederem a capacidade serão distribuídos nos próximos dias.</p>
+    </div>
+    <div class="cg-table-wrap cg-plan-wrap">
+      <table class="cg-table cg-plan-table" aria-label="Distribuição diária por campanha">
+        <thead><tr><th scope="col">Dia / lote</th><th scope="col">Osten<br/>Interno</th><th scope="col">Osten<br/>Externo</th><th scope="col">Dismatal<br/>Interno</th><th scope="col">Dismatal<br/>Externo</th><th scope="col">Vonder</th><th scope="col">Total</th><th scope="col">Situação</th></tr></thead>
+        <tbody id="campaignPlanBody"><tr><td colspan="8" class="cg-empty">Importe as bases para visualizar o planejamento completo.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="cg-help">Dia 1, Dia 2 e seguintes representam a sequência dos lotes. O planejamento não agenda nem realiza o envio de mensagens.</p>
+  </section>
+
+  <div class="cg-two-columns">
+    <section class="cg-panel" aria-labelledby="cgOutputTitle">
+      <div class="cg-section-heading">
+        <div class="cg-section-title"><span class="cg-step" aria-hidden="true">3</span><h3 id="cgOutputTitle">Arquivos do dia selecionado</h3></div>
+      </div>
+      <p class="cg-help cg-help-top">Um CSV por grupo, com até 500 contatos. Os arquivos contêm <strong>Id Contato, Nome completo e Whatsapp</strong>.</p>
+      <div class="cg-output-list" id="campOutputList">
+        <div class="cg-group-row"><span>Osten — Interno</span><span class="cg-count">0</span><button type="button" class="cg-button cg-small" disabled>CSV</button></div>
+        <div class="cg-group-row"><span>Osten — Externo</span><span class="cg-count">0</span><button type="button" class="cg-button cg-small" disabled>CSV</button></div>
+        <div class="cg-group-row"><span>Dismatal — Interno</span><span class="cg-count">0</span><button type="button" class="cg-button cg-small" disabled>CSV</button></div>
+        <div class="cg-group-row"><span>Dismatal — Externo</span><span class="cg-count">0</span><button type="button" class="cg-button cg-small" disabled>CSV</button></div>
+        <div class="cg-group-row"><span>Vonder</span><span class="cg-count">0</span><button type="button" class="cg-button cg-small" disabled>CSV</button></div>
+      </div>
+      <button class="cg-button cg-primary cg-full" type="button" id="btnCampaignZip" onclick="exportCampaignDayZip()" disabled>Baixar CSVs do dia em ZIP</button>
+      <p class="cg-help">Uma nova exportação do mesmo grupo mantém os mesmos contatos. “Exportado” registra a geração do arquivo; não confirma o disparo.</p>
+    </section>
+
+    <section class="cg-panel" aria-labelledby="cgPreviewTitle">
+      <div class="cg-section-heading cg-preview-heading">
+        <h3 id="cgPreviewTitle">Prévia dos contatos</h3>
+        <div class="cg-preview-select"><label class="cg-sr-only" for="campPreviewGroup">Grupo da prévia</label><select class="cg-input" id="campPreviewGroup" onchange="renderCampaignPreview()"><option value="oi">Osten — Interno</option><option value="oe">Osten — Externo</option><option value="di">Dismatal — Interno</option><option value="de">Dismatal — Externo</option><option value="vo">Vonder</option></select></div>
+      </div>
+      <div class="cg-table-wrap cg-preview-wrap">
+        <table class="cg-table" id="campaignPreviewTable" aria-describedby="campaignPreviewCaption"><thead><tr><th scope="col">Id Contato</th><th scope="col">Nome completo</th><th scope="col">Whatsapp</th></tr></thead><tbody id="campaignPreviewBody"><tr><td colspan="3" class="cg-empty">Processe uma base para visualizar.</td></tr></tbody></table>
+      </div>
+      <p id="campaignPreviewCaption" class="cg-help">Prévia dos primeiros 50 contatos do grupo no dia selecionado.</p>
+      <details class="cg-rules"><summary>Regras de classificação</summary><dl><div><dt>Filial 01 ou 1</dt><dd>Osten: Interno ou Externo</dd></div><div><dt>Filial 80</dt><dd>Dismatal: Interno ou Externo</dd></div><div><dt>Filial 90</dt><dd>Vonder: grupo único, independentemente do canal</dd></div></dl></details>
+    </section>
+  </div>
+
+  <div class="cg-two-columns cg-bottom-grid">
+    <section class="cg-panel" aria-labelledby="cgReviewTitle">
+      <div class="cg-section-heading"><h3 id="cgReviewTitle">Revisão da base</h3><button class="cg-button cg-small" type="button" id="btnCampaignReview" onclick="exportCampaignReviewCsv()" disabled>Exportar revisão</button></div>
+      <p class="cg-help cg-help-top">Confira os registros com inconsistências e os duplicados. Contatos válidos dos próximos dias continuam no planejamento.</p>
+      <div class="cg-review-list" id="campPendingList"><p class="cg-muted">Nenhum registro analisado.</p></div>
+    </section>
+
+    <section class="cg-panel" aria-labelledby="cgContinuityTitle">
+      <div class="cg-section-heading"><h3 id="cgContinuityTitle">Continuidade do trabalho</h3></div>
+      <p class="cg-muted" id="campaignStorageStatus" role="status">O estado do planejamento aparecerá aqui.</p>
+      <div class="cg-continuity-actions">
+        <button class="cg-button" type="button" id="btnCampaignBackup" onclick="exportCampaignBackup()" disabled>Salvar backup</button>
+        <label class="cg-button cg-file-button">Restaurar backup<input id="campaignRestoreFile" type="file" accept=".json" aria-label="Restaurar backup do planejamento" onchange="restoreCampaignBackup(event)"/></label>
+        <button class="cg-button" type="button" id="btnCampaignPending" onclick="exportCampaignPendingCsv()" disabled>Exportar pendentes</button>
+        <button class="cg-button cg-button-muted" type="button" id="btnCampaignReset" onclick="resetCampaignGenerator()">Limpar processamento</button>
+      </div>
+      <p class="cg-help">O backup permite retomar o plano e seu histórico de exportação. O CSV de pendentes contém os contatos ainda não exportados de todos os dias.</p>
+    </section>
+  </div>
 </div>
-<span class="badge-pct badge-success">PROCESSAMENTO LOCAL</span>
-</div>
-<div class="card-sm" style="padding:1rem;margin-top:1rem">
-<div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);margin-bottom:.65rem">Colunas obrigatórias da base</div>
-<div style="display:flex;gap:.45rem;flex-wrap:wrap">
-<span class="badge-pct badge-success">CNPJ</span>
-<span class="badge-pct badge-success">Filial</span>
-<span class="badge-pct badge-success">Tipo/Canal do vendedor</span>
-<span class="badge-pct badge-success">Nome do cliente</span>
-<span class="badge-pct badge-success">WhatsApp/Telefone</span>
-<span class="badge-pct badge-success">Valor comprado / faturamento</span>
-</div>
-</div>
-<div class="analysis-form" style="grid-template-columns:1.2fr .55fr 1.5fr auto;margin-top:1rem">
-<div class="form-group">
-<label class="form-label">Campanha</label>
-<input class="form-input" id="campGenName" placeholder="Ex: FEICON"/>
-</div>
-<div class="form-group">
-<label class="form-label">Lote</label>
-<input class="form-input" id="campGenLot" maxlength="3" placeholder="001" value="001"/>
-</div>
-<div class="form-group">
-<label class="form-label">Base para separação</label>
-<label class="file-upload-area" id="campaignFileLabel">
-<svg fill="none" height="14" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
-<span id="campaignFileTxt">Selecionar XLS / XLSX / CSV</span>
-<input accept=".csv,.xlsx,.xls" id="campaignFile" type="file"/>
-</label>
-</div>
-<div class="form-group">
-<label class="form-label"> </label>
-<button class="btn-analyze" id="btnProcessCampaign" onclick="processCampaignFile()">Processar base</button>
-</div>
-</div>
-<div class="csv-warning" id="campaignStatus" style="display:none;margin-top:.8rem"></div>
-<div class="actions-row" style="margin-top:.9rem">
-<button class="btn-new" onclick="resetCampaignGenerator()">Limpar processamento</button>
-</div>
-</div>
-<div class="kpi-row" id="campKpis">
-<div class="card kpi-card k-total"><div class="kpi-label">Registros recebidos</div><div class="kpi-value" id="camp-total">0</div><div class="kpi-sub">Linhas lidas da base</div></div>
-<div class="card kpi-card k-success"><div class="kpi-label">Prontos para disparo</div><div class="kpi-value" id="camp-ok">0</div><div class="kpi-sub">Após regras e limite</div></div>
-<div class="card kpi-card k-fail"><div class="kpi-label">Revisão / excluídos</div><div class="kpi-value" id="camp-pend">0</div><div class="kpi-sub">Não entram nos CSVs</div></div>
-</div>
-<div class="results-grid-2">
-<div class="card">
-<h3 class="section-title">Arquivos finais</h3>
-<p style="font-size:.74rem;color:var(--text-muted);margin-top:-.65rem;margin-bottom:.8rem">Cada arquivo contém somente: <b style="color:var(--text)">Id Contato · Nome completo · Whatsapp</b></p>
-<div class="status-list" id="campOutputList">
-<div class="status-row"><span class="status-name-txt">OSTEN — Interno</span><span class="status-num" id="out-oi">0</span></div>
-<div class="status-row"><span class="status-name-txt">OSTEN — Externo</span><span class="status-num" id="out-oe">0</span></div>
-<div class="status-row"><span class="status-name-txt">DISMATAL — Interno</span><span class="status-num" id="out-di">0</span></div>
-<div class="status-row"><span class="status-name-txt">DISMATAL — Externo</span><span class="status-num" id="out-de">0</span></div>
-</div>
-<div class="actions-row">
-<button class="btn-export-uiverse" onclick="exportCampaignCsv('oi')">IN OSTEN</button>
-<button class="btn-export-uiverse" onclick="exportCampaignCsv('oe')">EX OSTEN</button>
-<button class="btn-export-uiverse" onclick="exportCampaignCsv('di')">IN DISMATAL</button>
-<button class="btn-export-uiverse" onclick="exportCampaignCsv('de')">EX DISMATAL</button>
-</div>
-</div>
-<div class="card">
-<h3 class="section-title">Regras aplicadas</h3>
-<div class="status-list">
-<div class="status-row"><span class="status-name-txt">Filial 01 / 1</span><span class="badge-pct badge-success">OSTEN</span></div>
-<div class="status-row"><span class="status-name-txt">Filial 80</span><span class="badge-pct badge-success">DISMATAL</span></div>
-<div class="status-row fail-row"><span class="status-name-txt">Filial 90</span><span class="badge-pct badge-fail">VONDER — EXCLUIR</span></div>
-<div class="status-row"><span class="status-name-txt">Canal Interno</span><span class="badge-pct badge-success">IN</span></div>
-<div class="status-row"><span class="status-name-txt">Canal Externo</span><span class="badge-pct badge-success">EX</span></div>
-<div class="status-row"><span class="status-name-txt">CNPJ</span><span class="badge-pct badge-success">14 DÍGITOS</span></div>
-<div class="status-row"><span class="status-name-txt">Prioridade</span><span class="status-num">Maior faturamento</span></div>
-<div class="status-row"><span class="status-name-txt">Limite</span><span class="status-num">500 / grupo</span></div>
-</div>
-</div>
-</div>
-<div class="results-grid-2">
-<div class="card">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem">
-<h3 class="section-title" style="margin:0">Prévia do arquivo</h3>
-<select class="filter-select" id="campPreviewGroup" onchange="renderCampaignPreview()">
-<option value="oi">OSTEN — Interno</option>
-<option value="oe">OSTEN — Externo</option>
-<option value="di">DISMATAL — Interno</option>
-<option value="de">DISMATAL — Externo</option>
-</select>
-</div>
-<div style="overflow:auto;max-height:310px;border:1px solid var(--border);border-radius:var(--radius-sm)">
-<table id="campaignPreviewTable" style="width:100%;border-collapse:collapse;font-size:.76rem">
-<thead style="position:sticky;top:0;background:var(--surface-2);z-index:1"><tr>
-<th style="text-align:left;padding:.7rem;border-bottom:1px solid var(--border)">Id Contato</th>
-<th style="text-align:left;padding:.7rem;border-bottom:1px solid var(--border)">Nome completo</th>
-<th style="text-align:left;padding:.7rem;border-bottom:1px solid var(--border)">Whatsapp</th>
-</tr></thead>
-<tbody id="campaignPreviewBody"><tr><td colspan="3" style="padding:1.5rem;text-align:center;color:var(--text-muted)">Processe uma base para visualizar.</td></tr></tbody>
-</table>
-</div>
-</div>
-<div class="card">
-<h3 class="section-title">Revisão e exclusões</h3>
-<div class="status-list" id="campPendingList">
-<div class="status-row"><span class="status-name-txt">CNPJ inválido</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">Nome vazio</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">WhatsApp vazio/inválido</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">Filial não identificada</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">Canal não identificado</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">Vonder excluído</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">CNPJ duplicado</span><span class="status-num">0</span></div>
-<div class="status-row"><span class="status-name-txt">Excedente acima de 500</span><span class="status-num">0</span></div>
-</div>
-<button class="btn-new" onclick="exportCampaignReviewCsv()" style="width:100%;margin-top:1rem">Exportar relatório de revisão</button>
-</div>
-</div>
-</div>
+
 <!-- ══ ROBÔ DE SELEÇÃO DE PRODUTOS OVD ══ -->
 <div class="page ovd-robot" id="page-robot">
   <div class="rb-intro">
@@ -4388,6 +4545,7 @@ async function doSignup() {
 }
 
 async function doLogout() {
+  campaignSetAccount('');
   // Atualização otimista: a interface responde imediatamente ao clique.
   const app = document.getElementById('appScreen');
   const auth = document.getElementById('authScreen');
@@ -4410,6 +4568,7 @@ async function doLogout() {
 }
 
 function enterApp(email) {
+  campaignSetAccount(email);
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('appScreen').style.display  = 'block';
   document.getElementById('sideProfileName').textContent = email.split('@')[0];
@@ -5556,342 +5715,611 @@ async function exportarPDF() {
 }
 
 
-/* ═══════════════════════════════════════════════════
-   GERADOR DE CAMPANHAS — PROCESSAMENTO REAL NO NAVEGADOR
-   Entrada esperada:
-   CNPJ | Filial | Tipo/Canal do vendedor | Nome do cliente |
-   WhatsApp/Telefone | Valor comprado / faturamento
-   ═══════════════════════════════════════════════════ */
-let _campaignGroups = { oi:[], oe:[], di:[], de:[] };
-let _campaignReview = [];
-let _campaignHeaders = {};
-
-const CAMPAIGN_ALIASES = {
-  cnpj: ['cnpj','id contato','id_contato','documento','cpf/cnpj','cpf cnpj'],
-  filial: ['filial','cod filial','codigo filial','cód filial','código filial'],
-  canal: ['tipo/canal do vendedor','tipo canal do vendedor','canal do vendedor','tipo vendedor','tipo de vendedor','canal','interno/externo','interno externo'],
-  nome: ['nome do cliente','nome cliente','nome completo','razao social','razão social','cliente'],
-  whatsapp: ['whatsapp/telefone','whatsapp telefone','whatsapp','telefone','celular','fone'],
-  faturamento: ['valor comprado / faturamento','valor comprado/faturamento','valor comprado','faturamento','valor faturado','compras','valor']
-};
-
-const campaignFileInput = document.getElementById('campaignFile');
-if (campaignFileInput) {
-  campaignFileInput.addEventListener('change', () => {
-    const file = campaignFileInput.files?.[0];
-    const txt = document.getElementById('campaignFileTxt');
-    const label = document.getElementById('campaignFileLabel');
-    if (file) {
-      if (!validateFileExtension(file, ['csv','xls','xlsx'], 'Gerador de Campanhas')) {
-        campaignFileInput.value = '';
-        txt.textContent = 'Selecionar XLS / XLSX / CSV';
-        label.classList.remove('has-file');
-        return;
-      }
-      txt.textContent = file.name;
-      label.classList.add('has-file');
-    } else {
-      txt.textContent = 'Selecionar XLS / XLSX / CSV';
-      label.classList.remove('has-file');
-    }
-  });
-}
-
-document.getElementById('campGenLot')?.addEventListener('input', e => {
-  e.target.value = e.target.value.replace(/\D/g,'').slice(0,3);
+/* Gerador de Campanhas OVD v2 — planejamento local da base completa.
+ * Os limites contam registros de clientes; o cabeçalho não consome uma vaga.
+ * Exportar registra a geração do arquivo, nunca a entrega de uma mensagem.
+ */
+const CAMPAIGN_CONFIG = Object.freeze({ VERSION: 2, LIMITE_DIARIO: 2000, META_CAMPANHA: 400, LIMITE_CSV: 500, MAX_FILE_BYTES: 20 * 1024 * 1024 });
+const CAMPAIGN_GROUPS = Object.freeze([
+  { id: 'oi', label: 'OSTEN — Interno', file: 'IN_OSTEN', division: 'OSTEN', filial: '01', canal: 'IN' },
+  { id: 'oe', label: 'OSTEN — Externo', file: 'EX_OSTEN', division: 'OSTEN', filial: '01', canal: 'EX' },
+  { id: 'di', label: 'DISMATAL — Interno', file: 'IN_DISMATAL', division: 'DISMATAL', filial: '80', canal: 'IN' },
+  { id: 'de', label: 'DISMATAL — Externo', file: 'EX_DISMATAL', division: 'DISMATAL', filial: '80', canal: 'EX' },
+  { id: 'vo', label: 'VONDER', file: 'VONDER', division: 'VONDER', filial: '90', canal: '' }
+]);
+const CAMPAIGN_ALIASES = Object.freeze({
+  cnpj: ['CNPJ', 'CPF/CNPJ', 'Id Contato', 'Documento', 'CNPJ do cliente'],
+  filial: ['Filial', 'Cod Filial', 'Codigo Filial', 'Filial comercial'],
+  divisao: ['Divisão', 'Divisão comercial', 'Empresa'],
+  canal: ['Tipo/Canal do vendedor', 'Tipo Canal do vendedor', 'Canal do vendedor', 'Tipo vendedor', 'Tipo de vendedor', 'Canal', 'Canal comercial', 'Interno/Externo', 'Tipo de venda'],
+  nome: ['Nome do cliente', 'Nome cliente', 'Nome completo', 'Razão social', 'Cliente', 'Nome'],
+  whatsapp: ['WhatsApp/Telefone', 'WhatsApp', 'Telefone', 'Celular', 'Fone', 'Telefone celular', 'Telefone cliente'],
+  faturamento: ['Valor comprado / faturamento', 'Valor comprado', 'Faturamento', 'Valor faturado', 'Faturamento líquido', 'Compras', 'Valor']
 });
+let _campaignPlan = null;
+let _campaignGroups = Object.fromEntries(CAMPAIGN_GROUPS.map(g => [g.id, []]));
+let _campaignReview = [];
+let _campaignOwner = '';
+let _campaignEpoch = 0;
+let _campaignBusy = false;
+let _campaignDb = null;
+let _campaignWrites = Promise.resolve();
 
-function campaignNormHeader(v) {
-  return String(v ?? '')
-    .trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/[_-]+/g,' ').replace(/\s+/g,' ');
-}
-
+function campaignEl(id) { return document.getElementById(id); }
+function campaignFmt(n) { return Number(n || 0).toLocaleString('pt-BR'); }
+function campaignHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+function campaignNormHeader(value) { return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function campaignFindHeader(headers, aliases) {
-  const norm = headers.map(h => campaignNormHeader(h));
-  for (const alias of aliases) {
-    const a = campaignNormHeader(alias);
-    let idx = norm.indexOf(a);
-    if (idx >= 0) return headers[idx];
+  const normalized = headers.map(campaignNormHeader);
+  for (const alias of aliases) { const i = normalized.indexOf(campaignNormHeader(alias)); if (i >= 0 && normalized[i]) return i; }
+  return -1;
+}
+function campaignMapHeaders(headers) {
+  const map = Object.fromEntries(Object.entries(CAMPAIGN_ALIASES).map(([key, aliases]) => [key, campaignFindHeader(headers, aliases)]));
+  map.phones = [];
+  for (const alias of CAMPAIGN_ALIASES.whatsapp) {
+    headers.forEach((h, i) => { if (campaignNormHeader(h) === campaignNormHeader(alias) && !map.phones.includes(i)) map.phones.push(i); });
   }
-  // fallback por conteúdo parcial, apenas para nomes mais longos
-  for (let i=0;i<norm.length;i++) {
-    for (const alias of aliases) {
-      const a = campaignNormHeader(alias);
-      if (a.length >= 6 && (norm[i].includes(a) || a.includes(norm[i]))) return headers[i];
-    }
-  }
-  return null;
-}
-
-function campaignCleanDigits(v) {
-  if (v === null || v === undefined) return '';
-  if (typeof v === 'number' && Number.isFinite(v)) return Math.trunc(v).toFixed(0).replace(/\D/g,'');
-  return String(v).replace(/\D/g,'');
-}
-
-function campaignNormalizeCnpj(v) {
-  let d = campaignCleanDigits(v);
-  if (!d) return '';
-  if (d.length < 14) d = d.padStart(14,'0'); // preserva CNPJ que perdeu zero inicial no Excel
-  return d.length === 14 ? d : '';
-}
-
-function campaignNormalizeFilial(v) {
-  let d = campaignCleanDigits(v);
-  if (!d) return '';
-  d = String(parseInt(d,10));
-  if (d === '1') return '01';
-  if (d === '80') return '80';
-  if (d === '90') return '90';
-  return d.padStart(2,'0');
-}
-
-function campaignNormalizeCanal(v) {
-  const s = campaignNormHeader(v);
-  if (!s) return '';
-  if (s.includes('intern') || s === 'in' || s === 'i') return 'IN';
-  if (s.includes('extern') || s === 'ex' || s === 'e') return 'EX';
-  return '';
-}
-
-function campaignNormalizeWhatsapp(v) {
-  let d = campaignCleanDigits(v);
-  if (!d) return '';
-  // se vier somente DDD + número, adiciona Brasil (55)
-  if (d.length === 10 || d.length === 11) d = '55' + d;
-  // aceita fixo/celular já com DDI: 12 ou 13 dígitos
-  if ((d.length === 12 || d.length === 13) && d.startsWith('55')) return d;
-  return '';
-}
-
-function campaignParseMoney(v) {
-  if (typeof v === 'number' && Number.isFinite(v)) return v;
-  let s = String(v ?? '').trim();
-  if (!s) return 0;
-  s = s.replace(/R\$|\s/g,'');
-  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g,'').replace(',','.');
-  else if (s.includes(',')) s = s.replace(',','.');
-  s = s.replace(/[^0-9.-]/g,'');
-  const n = Number(s);
-  return Number.isFinite(n) ? n : 0;
-}
-
-async function campaignReadFile(file) {
-  if (!window.XLSX) throw new Error('Biblioteca de Excel não carregada. Verifique sua conexão e recarregue a página.');
-  const buf = await file.arrayBuffer();
-  const wb = XLSX.read(buf, { type:'array', raw:true, cellDates:false });
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  if (!ws) throw new Error('Nenhuma planilha encontrada no arquivo.');
-  return XLSX.utils.sheet_to_json(ws, { defval:'', raw:true });
-}
-
-function campaignMapHeaders(rows) {
-  if (!rows.length) throw new Error('A base está vazia.');
-  const headers = Object.keys(rows[0]);
-  const map = {};
-  for (const [key, aliases] of Object.entries(CAMPAIGN_ALIASES)) map[key] = campaignFindHeader(headers, aliases);
-  const missing = Object.entries(map).filter(([,v])=>!v).map(([k])=>k);
-  if (missing.length) {
-    const labels = {cnpj:'CNPJ',filial:'Filial',canal:'Tipo/Canal do vendedor',nome:'Nome do cliente',whatsapp:'WhatsApp/Telefone',faturamento:'Valor comprado / faturamento'};
-    throw new Error('Colunas obrigatórias não encontradas: ' + missing.map(k=>labels[k]).join(', ') + '.');
-  }
-  _campaignHeaders = map;
+  const missing = ['cnpj', 'nome', 'whatsapp'].filter(k => map[k] < 0);
+  if (map.filial < 0 && map.divisao < 0) missing.push('filial/divisao');
+  map.missing = missing;
   return map;
 }
+function campaignNormalizeCnpj(value) {
+  if (typeof value === 'number') {
+    // Só recupera até dois zeros perdidos em células numéricas seguras.
+    if (!Number.isSafeInteger(value) || value < 1e11 || value >= 1e14) return '';
+    return String(value).padStart(14, '0');
+  }
+  const raw = String(value ?? '').trim();
+  if (!raw || !/^[\d.\s/\-]+$/.test(raw)) return '';
+  const digits = raw.replace(/\D/g, '');
+  return digits.length === 14 && !/^0+$/.test(digits) ? digits : '';
+}
+function campaignNormalizeDivision(value) {
+  const s = campaignNormHeader(value);
+  if (['1', '01', 'osten', '01osten', '1osten', 'osten01'].includes(s)) return 'OSTEN';
+  if (['80', 'dismatal', '80dismatal', 'dismatal80'].includes(s)) return 'DISMATAL';
+  if (['90', 'vonder', '90vonder', 'vonder90'].includes(s)) return 'VONDER';
+  return '';
+}
+function campaignNormalizeCanal(value) {
+  const s = campaignNormHeader(value);
+  if (!s) return '';
+  const inside = /intern[oa]s?/.test(s) || ['in', 'i', 'televendas'].includes(s);
+  const outside = /extern[oa]s?/.test(s) || ['ex', 'e'].includes(s);
+  if (inside && outside) return '';
+  return inside ? 'IN' : outside ? 'EX' : '';
+}
+function campaignNormalizeWhatsapp(value) {
+  if (typeof value === 'number' && !Number.isSafeInteger(value)) return '';
+  const raw = String(value ?? '').trim();
+  if (!raw || !/^[\d+().\s\-]+$/.test(raw)) return '';
+  let digits = raw.replace(/\D/g, '');
+  if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+  if (![12, 13].includes(digits.length) || !digits.startsWith('55') || digits[2] === '0' || /^0+$/.test(digits.slice(4))) return '';
+  return digits;
+}
+function campaignParseMoney(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  let s = String(value ?? '').trim().replace(/R\$|\s/g, '');
+  if (!s) return null;
+  if (!/^-?\d[\d.,]*$/.test(s)) return null;
+  if (s.includes(',')) {
+    if (!/^-?(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}$/.test(s)) return null;
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+function campaignValidateSettings(settings) {
+  if (!settings || !Number.isInteger(settings.dailyLimit) || settings.dailyLimit < 1 || settings.dailyLimit > CAMPAIGN_CONFIG.LIMITE_DIARIO) throw new Error('O limite diário deve ser um inteiro entre 1 e 2.000.');
+  if (!Number.isInteger(settings.target) || settings.target < 1 || settings.target > CAMPAIGN_CONFIG.LIMITE_CSV) throw new Error('A meta por grupo deve ser um inteiro entre 1 e 500.');
+  if (typeof settings.redistribute !== 'boolean' || !['revenue', 'order'].includes(settings.priority)) throw new Error('Configurações de distribuição inválidas.');
+  return settings;
+}
+function campaignReadSettings() {
+  return campaignValidateSettings({ dailyLimit: Number(campaignEl('campDailyLimit').value), target: Number(campaignEl('campTarget').value), redistribute: campaignEl('campRedistribute').checked, priority: campaignEl('campPriority').value });
+}
 
-function campaignReasonPush(row, reason, extra='') {
-  _campaignReview.push({
-    motivo: reason,
-    detalhe: extra,
-    cnpj: campaignCleanDigits(row.rawCnpj || row.cnpj || ''),
-    nome: row.nome || '',
-    whatsapp: campaignCleanDigits(row.rawWhatsapp || row.whatsapp || ''),
-    filial: row.filial || '',
-    canal: row.canal || ''
+// CSV nativo: mantém texto, aspas, quebras internas, BOM e a linha de origem.
+function campaignParseCsv(text) {
+  text = String(text).replace(/^\uFEFF/, '');
+  let quoted = false, firstRecord = '';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') { if (quoted && text[i + 1] === '"') { firstRecord += '""'; i++; continue; } quoted = !quoted; }
+    if (!quoted && (c === '\r' || c === '\n') && firstRecord.trim()) break;
+    firstRecord += c;
+  }
+  const counts = { ';':0, ',':0, '\t':0 }; quoted = false;
+  for (let i = 0; i < firstRecord.length; i++) {
+    const c = firstRecord[i];
+    if (c === '"') { if (quoted && firstRecord[i + 1] === '"') { i++; continue; } quoted = !quoted; }
+    else if (!quoted && Object.hasOwn(counts, c)) counts[c]++;
+  }
+  const delimiter = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  const matrix = [], lines = []; let row = [], cell = '', line = 1, rowLine = 1, inQuotes = false, closedQuote = false;
+  function pushRow() { row.push(cell); matrix.push(row); lines.push(rowLine); row = []; cell = ''; closedQuote = false; }
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else { inQuotes = false; closedQuote = true; } }
+      else { cell += c; if (c === '\n' || (c === '\r' && text[i + 1] !== '\n')) line++; }
+      continue;
+    }
+    if (c === '"') {
+      if (cell.trim() || closedQuote) throw new Error(`Aspas inesperadas no CSV, linha ${line}.`);
+      cell = ''; inQuotes = true;
+    } else if (c === delimiter) { row.push(cell); cell = ''; closedQuote = false; }
+    else if (c === '\n' || c === '\r') { pushRow(); if (c === '\r' && text[i + 1] === '\n') i++; line++; rowLine = line; }
+    else { if (closedQuote && c.trim()) throw new Error(`Conteúdo após aspas no CSV, linha ${line}.`); if (!closedQuote) cell += c; }
+  }
+  if (inQuotes) throw new Error('O CSV possui aspas abertas. Corrija o arquivo antes de importar.');
+  if (cell.length || row.length || closedQuote) pushRow();
+  return { matrix, lines, delimiter };
+}
+function campaignTableFromMatrix(matrix, file = 'Base', sheet = 'Dados', lines = []) {
+  const populated = row => Array.isArray(row) && row.some(v => String(v ?? '').trim() !== '');
+  if (!matrix.some(populated)) return { file, sheet, skipped: true, rows: [], warning: 'Aba vazia.' };
+  let headerIndex = -1, map = null;
+  for (let i = 0; i < Math.min(matrix.length, 25); i++) {
+    const trial = campaignMapHeaders(matrix[i] || []);
+    if (!trial.missing.length) { headerIndex = i; map = trial; break; }
+  }
+  if (headerIndex < 0) return { file, sheet, skipped: true, rows: [], warning: 'Cabeçalho não reconhecido nas primeiras 25 linhas. Exige CNPJ, nome, telefone e filial ou divisão.' };
+  const headers = matrix[headerIndex].map(v => String(v ?? '').trim());
+  const duplicateHeaders = headers.map(campaignNormHeader).filter(Boolean);
+  const duplicate = duplicateHeaders.find((h, i) => duplicateHeaders.indexOf(h) !== i);
+  if (duplicate) throw new Error(`${file} / ${sheet}: existem cabeçalhos repetidos (${duplicate}). Renomeie as colunas.`);
+  const rows = [];
+  for (let i = headerIndex + 1; i < matrix.length; i++) if (populated(matrix[i])) rows.push({ values: matrix[i], line: lines[i] || i + 1 });
+  return { file, sheet, headers, map, headerLine: lines[headerIndex] || headerIndex + 1, rows, skipped: false };
+}
+async function campaignReadFile(file) {
+  const ext = String(file.name).split('.').pop().toLowerCase();
+  if (!['csv', 'xls', 'xlsx'].includes(ext)) throw new Error(`${file.name}: selecione CSV, XLS ou XLSX.`);
+  if (file.size > CAMPAIGN_CONFIG.MAX_FILE_BYTES) throw new Error(`${file.name}: o limite é de 20 MB por arquivo.`);
+  const bytes = await file.arrayBuffer();
+  if (ext === 'csv') {
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch (_) { text = new TextDecoder('windows-1252').decode(bytes); }
+    const parsed = campaignParseCsv(text);
+    const table = campaignTableFromMatrix(parsed.matrix, file.name, 'CSV', parsed.lines);
+    if (table.skipped) throw new Error(`${file.name}: ${table.warning}`);
+    return [table];
+  }
+  if (!window.XLSX) throw new Error('O leitor de Excel não carregou. Verifique a conexão ou exporte a base para CSV.');
+  const workbook = XLSX.read(bytes, { type:'array', raw:true, cellDates:false });
+  const tables = workbook.SheetNames.map(name => campaignTableFromMatrix(XLSX.utils.sheet_to_json(workbook.Sheets[name], { header:1, defval:'', raw:true, blankrows:true, range:0 }), file.name, name));
+  if (!tables.some(t => !t.skipped)) throw new Error(`${file.name}: nenhuma aba possui as colunas necessárias.`);
+  return tables;
+}
+
+function campaignPrepareData(tables, settings) {
+  campaignValidateSettings(settings);
+  const candidates = [], review = [], sources = [], warnings = [];
+  let inputCount = 0, moneyWarnings = 0;
+  for (const table of tables) {
+    if (table.skipped) { sources.push({ file:table.file, sheet:table.sheet, rows:0, skipped:true, warning:table.warning }); continue; }
+    const h = table.map || campaignMapHeaders(table.headers);
+    if (h.missing.length) throw new Error(`${table.file} / ${table.sheet}: cabeçalho inválido.`);
+    sources.push({ file:table.file, sheet:table.sheet, rows:table.rows.length, skipped:false, revenue:h.faturamento >= 0, channel:h.canal >= 0 });
+    for (const entry of table.rows) {
+      inputCount++;
+      const values = entry.values;
+      const get = key => h[key] >= 0 ? values[h[key]] ?? '' : '';
+      const phones = (h.phones || [h.whatsapp]).map(i => values[i] ?? '');
+      const rawWhatsapp = phones.find(v => campaignNormalizeWhatsapp(v)) ?? phones.find(v => String(v).trim()) ?? '';
+      const rawCnpj = get('cnpj'), rawFilial = get('filial'), rawDivision = get('divisao'), rawCanal = get('canal');
+      const revenue = campaignParseMoney(get('faturamento'));
+      if (String(get('faturamento')).trim() && revenue === null) moneyWarnings++;
+      const record = { id:'r' + inputCount, order:inputCount, sourceFile:table.file, sourceSheet:table.sheet, sourceLine:entry.line,
+        rawCnpj:String(rawCnpj), rawWhatsapp:String(rawWhatsapp), rawFilial:String(rawFilial), rawDivision:String(rawDivision), rawCanal:String(rawCanal),
+        cnpj:campaignNormalizeCnpj(rawCnpj), nome:String(get('nome')).trim().replace(/\s+/g, ' '), whatsapp:campaignNormalizeWhatsapp(rawWhatsapp), faturamento:revenue ?? 0 };
+      const reject = (motivo, detalhe = '') => review.push({ ...record, motivo, detalhe });
+      if (!record.cnpj) { reject('CNPJ inválido', 'Exige 14 dígitos em texto. Células numéricas seguras com 12 ou 13 dígitos recebem zeros à esquerda; valores ambíguos exigem correção.'); continue; }
+      if (!record.nome) { reject('Nome vazio'); continue; }
+      if (!record.whatsapp) { reject('WhatsApp vazio/inválido', 'Informe um número brasileiro com DDD, com ou sem DDI 55.'); continue; }
+      const divisionFromFilial = campaignNormalizeDivision(rawFilial), divisionFromName = campaignNormalizeDivision(rawDivision);
+      if (String(rawFilial).trim() && !divisionFromFilial || String(rawDivision).trim() && !divisionFromName) { reject('Divisão não identificada', 'Filial: 01/1, 80 ou 90; divisão: Osten, Dismatal ou Vonder.'); continue; }
+      if (divisionFromFilial && divisionFromName && divisionFromFilial !== divisionFromName) { reject('Divisão conflitante', 'Filial e divisão indicam grupos diferentes.'); continue; }
+      record.division = divisionFromName || divisionFromFilial;
+      if (!record.division) { reject('Divisão não identificada', 'Preencha filial ou divisão.'); continue; }
+      record.canal = record.division === 'VONDER' ? '' : campaignNormalizeCanal(rawCanal);
+      if (record.division !== 'VONDER' && !record.canal) { reject('Canal não identificado', 'Osten e Dismatal exigem Interno ou Externo.'); continue; }
+      const group = CAMPAIGN_GROUPS.find(g => g.division === record.division && g.canal === record.canal);
+      record.group = group.id; record.filial = group.filial;
+      candidates.push(record);
+    }
+  }
+  const byIdentity = new Map();
+  for (const row of candidates) { const key = row.division + ':' + row.cnpj; if (!byIdentity.has(key)) byIdentity.set(key, []); byIdentity.get(key).push(row); }
+  const compare = (a, b) => (settings.priority === 'revenue' ? b.faturamento - a.faturamento : 0) || a.order - b.order;
+  const records = [];
+  for (const rows of byIdentity.values()) {
+    if (new Set(rows.map(r => r.group)).size > 1) {
+      rows.forEach(r => review.push({ ...r, motivo:'Canal conflitante no mesmo CNPJ', detalhe:'O mesmo CNPJ está em Interno e Externo na mesma divisão. Corrija o vínculo antes de exportar.' }));
+      continue;
+    }
+    rows.sort(compare); records.push(rows[0]);
+    rows.slice(1).forEach(r => review.push({ ...r, motivo:'CNPJ repetido na divisão', detalhe:settings.priority === 'revenue' ? 'Mantido o registro de maior faturamento; empate pela ordem de importação.' : 'Mantido o primeiro registro na ordem de importação.' }));
+  }
+  records.sort(compare); review.sort((a, b) => a.order - b.order);
+  if (moneyWarnings) warnings.push(`${moneyWarnings} valor(es) de faturamento não reconhecido(s) receberam prioridade zero.`);
+  if (sources.some(s => !s.skipped && !s.revenue)) warnings.push('Há bases sem faturamento: prioridade zero, com desempate pela ordem de importação.');
+  if (sources.some(s => s.skipped)) warnings.push('As abas sem cabeçalho reconhecido ou vazias estão identificadas no resumo de importação e não integram os totais.');
+  return { inputCount, records, review, sources, warnings };
+}
+
+function campaignAllocateCounts(available, settings, dayIndex = 0) {
+  campaignValidateSettings(settings);
+  const ids = CAMPAIGN_GROUPS.map(g => g.id), counts = Object.fromEntries(ids.map(id => [id, 0]));
+  const order = ids.slice(dayIndex % ids.length).concat(ids.slice(0, dayIndex % ids.length));
+  let budget = settings.dailyLimit;
+  function fill(cap) {
+    while (budget > 0) {
+      const eligible = order.filter(id => counts[id] < Math.min(Number(available[id] || 0), cap));
+      if (!eligible.length) break;
+      const lowest = Math.min(...eligible.map(id => counts[id]));
+      for (const id of eligible) {
+        if (counts[id] === lowest && budget > 0) { counts[id]++; budget--; }
+      }
+    }
+  }
+  fill(settings.target);
+  if (settings.redistribute) fill(CAMPAIGN_CONFIG.LIMITE_CSV);
+  return counts;
+}
+function campaignBuildPlan(data, options) {
+  const settings = campaignValidateSettings({ ...options.settings });
+  const name = String(options.name || '').trim();
+  const lotStart = Number(options.lotStart);
+  if (!name || name.length > 120) throw new Error('Informe um nome de campanha com até 120 caracteres.');
+  if (!Number.isInteger(lotStart) || lotStart < 1 || lotStart > 999999) throw new Error('Informe um lote inicial entre 1 e 999999.');
+  const queues = Object.fromEntries(CAMPAIGN_GROUPS.map(g => [g.id, data.records.filter(r => r.group === g.id)]));
+  const positions = Object.fromEntries(CAMPAIGN_GROUPS.map(g => [g.id, 0]));
+  const days = []; let remaining = data.records.length;
+  while (remaining > 0) {
+    const available = Object.fromEntries(CAMPAIGN_GROUPS.map(g => [g.id, queues[g.id].length - positions[g.id]]));
+    const counts = campaignAllocateCounts(available, settings, days.length);
+    const groups = {};
+    for (const { id } of CAMPAIGN_GROUPS) { groups[id] = queues[id].slice(positions[id], positions[id] + counts[id]).map(r => r.id); positions[id] += counts[id]; }
+    const total = Object.values(counts).reduce((s, n) => s + n, 0);
+    if (!total) throw new Error('Não foi possível avançar o planejamento. Revise os limites.');
+    days.push({ index:days.length, lot:String(lotStart + days.length).padStart(3, '0'), groups, exports:{} });
+    remaining -= total;
+  }
+  const plan = { schema:'ovd-campaign-plan', version:CAMPAIGN_CONFIG.VERSION, id:globalThis.crypto?.randomUUID?.() || `plan-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    createdAt:new Date().toISOString(), name, lotStart, settings, selectedDay:0, ...data, days };
+  campaignAssertPlan(plan);
+  return plan;
+}
+function campaignAssertPlan(plan) {
+  const fail = msg => { throw new Error('Planejamento inválido: ' + msg); };
+  const object = value => !!value && typeof value === 'object' && !Array.isArray(value);
+  if (!plan || plan.schema !== 'ovd-campaign-plan' || plan.version !== CAMPAIGN_CONFIG.VERSION) fail('formato ou versão não reconhecida.');
+  campaignValidateSettings(plan.settings);
+  if (typeof plan.name !== 'string' || !plan.name.trim() || plan.name.length > 120 || !Number.isInteger(plan.lotStart) || plan.lotStart < 1 || plan.lotStart > 999999) fail('nome ou lote.');
+  if (!Array.isArray(plan.records) || !Array.isArray(plan.review) || !Array.isArray(plan.sources) || !Array.isArray(plan.warnings) || !Array.isArray(plan.days)) fail('listas ausentes.');
+  if (!Number.isInteger(plan.inputCount) || plan.inputCount !== plan.records.length + plan.review.length) fail('totais inconsistentes.');
+  const ids = new Map(), identities = new Set();
+  for (const r of plan.records) {
+    const group = CAMPAIGN_GROUPS.find(g => g.id === r.group);
+    if (!group || typeof r.id !== 'string' || !r.id || ids.has(r.id) || !r.cnpj || campaignNormalizeCnpj(r.cnpj) !== r.cnpj || !r.whatsapp || campaignNormalizeWhatsapp(r.whatsapp) !== r.whatsapp || typeof r.nome !== 'string' || !r.nome.trim()) fail('contato inválido ou repetido.');
+    if (r.division !== group.division || r.filial !== group.filial || r.canal !== group.canal) fail('divisão ou canal inconsistente.');
+    const identity = r.division + ':' + r.cnpj;
+    if (identities.has(identity)) fail('CNPJ repetido na mesma divisão.');
+    identities.add(identity); ids.set(r.id, r);
+  }
+  if (plan.sources.some(s => !s || typeof s.file !== 'string' || typeof s.sheet !== 'string' || !Number.isInteger(s.rows) || s.rows < 0) || plan.sources.filter(s => !s.skipped).reduce((n, s) => n + s.rows, 0) !== plan.inputCount) fail('origens inconsistentes.');
+  if (plan.review.some(r => !r || typeof r.motivo !== 'string' || typeof r.nome !== 'string')) fail('relatório de revisão inconsistente.');
+  const used = new Set();
+  for (let i = 0; i < plan.days.length; i++) {
+    const d = plan.days[i]; let total = 0;
+    if (!object(d) || d.index !== i || d.lot !== String(plan.lotStart + i).padStart(3, '0') || !object(d.groups) || !object(d.exports)) fail('dia ou lote inconsistente.');
+    if (Object.keys(d.groups).length !== CAMPAIGN_GROUPS.length || Object.keys(d.exports).some(id => !CAMPAIGN_GROUPS.some(g => g.id === id))) fail('grupo desconhecido.');
+    for (const g of CAMPAIGN_GROUPS) {
+      const list = d.groups[g.id];
+      if (!Array.isArray(list) || list.length > CAMPAIGN_CONFIG.LIMITE_CSV || !plan.settings.redistribute && list.length > plan.settings.target) fail('limite por grupo excedido.');
+      for (const id of list) { if (used.has(id) || !ids.has(id) || ids.get(id).group !== g.id) fail('cliente em dias/grupos incorretos.'); used.add(id); }
+      total += list.length;
+      const e = d.exports[g.id];
+      if (e && (!object(e) || !list.length || !Number.isInteger(e.count) || e.count < 1 || typeof e.firstAt !== 'string' || !Number.isFinite(Date.parse(e.firstAt)) || typeof e.lastAt !== 'string' || !Number.isFinite(Date.parse(e.lastAt)))) fail('histórico de exportação inconsistente.');
+    }
+    if (!total || total > plan.settings.dailyLimit) fail('limite diário excedido ou dia vazio.');
+  }
+  if (used.size !== plan.records.length || !Number.isInteger(plan.selectedDay) || plan.selectedDay < 0 || plan.selectedDay >= Math.max(1, plan.days.length)) fail('contatos sem dia ou seleção inválida.');
+  return true;
+}
+
+function campaignCurrentDay() { return _campaignPlan?.days[_campaignPlan.selectedDay] || null; }
+function campaignRowsFor(plan, day, group) {
+  const index = new Map(plan.records.map(r => [r.id, r]));
+  return day.groups[group].map(id => index.get(id));
+}
+function campaignExportedCount(plan) { return plan ? plan.days.reduce((sum, d) => sum + CAMPAIGN_GROUPS.reduce((n, g) => n + (d.exports[g.id] ? d.groups[g.id].length : 0), 0), 0) : 0; }
+function campaignSetStatus(message, kind = 'success') {
+  const el = campaignEl('campaignStatus'); if (!el) return;
+  el.textContent = message; el.style.display = message ? 'block' : 'none'; el.style.color = kind === 'error' ? 'var(--danger)' : kind === 'warn' ? 'var(--warning)' : 'var(--accent)';
+}
+function campaignStorageMessage(message, failed = false) {
+  const el = campaignEl('campaignStorageStatus'); if (el) { el.textContent = message; el.style.color = failed ? 'var(--warning)' : ''; }
+}
+async function processCampaignFile() {
+  if (_campaignBusy) return;
+  if (_campaignPlan) return toast('Limpe o planejamento atual antes de importar outra base. Salve o controle para continuá-lo depois.', 'warn');
+  const files = [...(campaignEl('campaignFile').files || [])];
+  if (!files.length) return toast('Selecione uma ou mais bases da semana.', 'warn');
+  if (files.length > 20) return toast('Selecione até 20 arquivos por importação.', 'warn');
+  const epoch = _campaignEpoch;
+  _campaignBusy = true; renderCampaignControls(); campaignSetStatus('Lendo e classificando a base completa...');
+  try {
+    const settings = campaignReadSettings();
+    const tables = [];
+    for (const file of files) tables.push(...await campaignReadFile(file));
+    const data = campaignPrepareData(tables, settings);
+    if (!data.inputCount) throw new Error('As bases reconhecidas não possuem registros de clientes.');
+    const plan = campaignBuildPlan(data, { name:campaignEl('campGenName').value, lotStart:campaignEl('campGenLot').value, settings });
+    if (epoch !== _campaignEpoch) return;
+    _campaignPlan = plan;
+    renderCampaignPlan();
+    campaignSetStatus(`${campaignFmt(plan.inputCount)} linhas lidas: ${campaignFmt(plan.records.length)} contatos válidos, ${campaignFmt(plan.days.length)} dia(s) e ${campaignFmt(plan.review.length)} linha(s) para revisão. ${plan.warnings.join(' ')}`);
+    await campaignSavePlan();
+    if (epoch === _campaignEpoch) toast('Planejamento da base completa concluído.', 'success');
+  } catch (error) {
+    if (epoch === _campaignEpoch) { campaignSetStatus(error.message || 'Não foi possível processar a base.', 'error'); toast(error.message || 'Erro ao processar a base.', 'error'); }
+  } finally { if (epoch === _campaignEpoch) { _campaignBusy = false; renderCampaignControls(); } }
+}
+function renderCampaignControls() {
+  const locked = _campaignBusy || !!_campaignPlan;
+  ['campGenName','campGenLot','campaignFile','campDailyLimit','campTarget','campRedistribute','campPriority'].forEach(id => { if (campaignEl(id)) campaignEl(id).disabled = locked; });
+  if (campaignEl('btnProcessCampaign')) { campaignEl('btnProcessCampaign').disabled = locked; campaignEl('btnProcessCampaign').textContent = _campaignBusy ? 'Processando...' : 'Planejar base da semana'; }
+  ['btnCampaignBackup','btnCampaignPending','btnCampaignPlan'].forEach(id => { if (campaignEl(id)) campaignEl(id).disabled = !_campaignPlan || _campaignBusy; });
+  if (campaignEl('btnCampaignReview')) campaignEl('btnCampaignReview').disabled = !_campaignPlan?.review.length || _campaignBusy;
+  if (campaignEl('btnCampaignZip')) campaignEl('btnCampaignZip').disabled = !campaignCurrentDay() || _campaignBusy;
+  if (campaignEl('campaignRestoreFile')) campaignEl('campaignRestoreFile').disabled = _campaignBusy;
+  if (campaignEl('btnCampaignReset')) campaignEl('btnCampaignReset').disabled = _campaignBusy;
+}
+function renderCampaignPlan() {
+  const plan = _campaignPlan, day = campaignCurrentDay();
+  const exported = campaignExportedCount(plan);
+  const totalDay = day ? Object.values(day.groups).reduce((n, rows) => n + rows.length, 0) : 0;
+  const pendingHere = day ? CAMPAIGN_GROUPS.reduce((n, g) => n + (day.exports[g.id] ? 0 : day.groups[g.id].length), 0) : 0;
+  const stats = { 'camp-total':plan?.inputCount || 0, 'camp-valid':plan?.records.length || 0, 'camp-ok':totalDay, 'camp-pend':(plan?.records.length || 0) - exported - pendingHere, 'camp-review':plan?.review.length || 0, 'camp-exported':exported };
+  Object.entries(stats).forEach(([id, value]) => { if (campaignEl(id)) campaignEl(id).textContent = campaignFmt(value); });
+  _campaignReview = plan?.review || [];
+  _campaignGroups = Object.fromEntries(CAMPAIGN_GROUPS.map(g => [g.id, day ? campaignRowsFor(plan, day, g.id) : []]));
+  if (campaignEl('campPlanName')) campaignEl('campPlanName').textContent = plan ? `${plan.name} — ${campaignFmt(plan.days.length)} dia(s) de processamento` : 'Planejamento da semana';
+  const select = campaignEl('campDaySelect');
+  if (select) {
+    select.innerHTML = plan?.days.length ? plan.days.map(d => `<option value="${d.index}" ${d.index === plan.selectedDay ? 'selected' : ''}>Dia ${d.index + 1} — lote ${campaignHtml(d.lot)}</option>`).join('') : '<option value="0">Nenhum dia planejado</option>';
+    select.disabled = !day;
+  }
+  if (campaignEl('campPrevDay')) campaignEl('campPrevDay').disabled = !day || plan.selectedDay === 0;
+  if (campaignEl('campNextDay')) campaignEl('campNextDay').disabled = !day || plan.selectedDay === plan.days.length - 1;
+  if (campaignEl('campDaySummary')) campaignEl('campDaySummary').textContent = day ? `${campaignFmt(totalDay)} de ${campaignFmt(plan.settings.dailyLimit)} vagas neste dia. ${campaignFmt(plan.settings.dailyLimit - totalDay)} vaga(s) livre(s), respeitando o teto de ${plan.settings.redistribute ? 500 : plan.settings.target} por grupo. ${campaignFmt(plan.records.length - exported)} contato(s) ainda sem CSV gerado na base completa.` : 'Importe as bases para montar os dias, ou restaure um controle salvo.';
+  if (campaignEl('campOutputList')) campaignEl('campOutputList').innerHTML = CAMPAIGN_GROUPS.map(g => {
+    const n = _campaignGroups[g.id].length, done = !!day?.exports[g.id];
+    return `<div class="cg-group-row"><div><strong>${g.label}</strong><small>${n ? done ? 'CSV já gerado — disponível para baixar novamente' : 'Pronto para gerar CSV' : 'Sem contatos neste dia'}</small></div><span class="cg-count" id="out-${g.id}">${campaignFmt(n)}</span><button type="button" class="cg-button cg-small" onclick="exportCampaignCsv('${g.id}')" ${!n || _campaignBusy ? 'disabled' : ''}>${done ? 'Baixar novamente' : 'Baixar CSV'}</button></div>`;
+  }).join('');
+  if (campaignEl('campaignPlanBody')) campaignEl('campaignPlanBody').innerHTML = plan?.days.length ? plan.days.map(d => {
+    const active = CAMPAIGN_GROUPS.filter(g => d.groups[g.id].length), done = active.filter(g => d.exports[g.id]).length;
+    return `<tr class="${d.index === plan.selectedDay ? 'is-selected' : ''}"><td><button class="cg-day-link" type="button" onclick="selectCampaignDay(${d.index})">Dia ${d.index + 1}<small>Lote ${campaignHtml(d.lot)}</small></button></td>${CAMPAIGN_GROUPS.map(g => `<td>${campaignFmt(d.groups[g.id].length)}</td>`).join('')}<td><strong>${campaignFmt(active.reduce((n, g) => n + d.groups[g.id].length, 0))}</strong></td><td>${done === active.length ? 'Gerados' : done ? 'Parcial' : 'A gerar'}<small>${done}/${active.length} CSVs</small></td></tr>`;
+  }).join('') : '<tr><td colspan="8">Nenhum dia planejado.</td></tr>';
+  if (campaignEl('campaignSourcesList')) campaignEl('campaignSourcesList').innerHTML = plan ? plan.sources.map(s => `<div class="cg-source-item"><strong>${campaignHtml(s.file)}</strong> — ${campaignHtml(s.sheet)}<small>${s.skipped ? 'Aba ignorada: ' + campaignHtml(s.warning) : campaignFmt(s.rows) + ' linhas lidas' + (s.revenue ? '' : ' · faturamento não informado')}</small></div>`).join('') : '<p class="cg-muted">As bases e abas reconhecidas aparecerão aqui.</p>';
+  renderCampaignPending(); renderCampaignPreview(); renderCampaignControls();
+}
+function renderCampaignPending() {
+  const el = campaignEl('campPendingList'); if (!el) return;
+  const counts = new Map(); _campaignReview.forEach(r => counts.set(r.motivo, (counts.get(r.motivo) || 0) + 1));
+  el.innerHTML = counts.size ? [...counts].map(([reason, n]) => `<div class="status-row"><span class="status-name-txt">${campaignHtml(reason)}</span><span class="status-num">${campaignFmt(n)}</span></div>`).join('') : '<p class="cg-muted">Nenhum registro para revisão.</p>';
+}
+function renderCampaignPreview() {
+  const group = campaignEl('campPreviewGroup')?.value || 'oi';
+  const rows = _campaignGroups[group] || [];
+  if (campaignEl('campaignPreviewCaption')) campaignEl('campaignPreviewCaption').textContent = `Mostrando ${Math.min(50, rows.length)} de ${campaignFmt(rows.length)} registros do grupo no dia selecionado.`;
+  if (campaignEl('campaignPreviewBody')) campaignEl('campaignPreviewBody').innerHTML = rows.length ? rows.slice(0, 50).map(r => `<tr><td>${campaignHtml(r.cnpj)}</td><td>${campaignHtml(r.nome)}</td><td>${campaignHtml(r.whatsapp)}</td></tr>`).join('') : '<tr><td colspan="3">Nenhum registro neste grupo e dia.</td></tr>';
+}
+function selectCampaignDay(index) {
+  if (!_campaignPlan || _campaignBusy) return;
+  index = Number(index);
+  if (!Number.isInteger(index) || index < 0 || index >= _campaignPlan.days.length) return;
+  _campaignPlan.selectedDay = index; renderCampaignPlan(); campaignSavePlan();
+}
+function changeCampaignDay(direction) { if (_campaignPlan) selectCampaignDay(_campaignPlan.selectedDay + direction); }
+
+function campaignSafeName(name) { return String(name || 'CAMPANHA').trim().replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/[\s.]+$/g, '').replace(/\s+/g, '_').slice(0, 100) || 'CAMPANHA'; }
+function campaignFileName(group, plan = _campaignPlan, day = campaignCurrentDay()) {
+  const info = CAMPAIGN_GROUPS.find(g => g.id === group);
+  return `${campaignSafeName(plan.name)}_DIA_${String(day.index + 1).padStart(2, '0')}_LOTE_${day.lot}_${info.file}.csv`;
+}
+function campaignCsvEscape(value) {
+  let s = String(value ?? '');
+  if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
+  return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function campaignCsvText(rows, headers) { return [headers, ...rows].map(row => row.map(campaignCsvEscape).join(';')).join('\r\n'); }
+function campaignDispatchCsv(plan, day, group) {
+  const rows = campaignRowsFor(plan, day, group);
+  if (!rows.length || rows.length > CAMPAIGN_CONFIG.LIMITE_CSV) throw new Error('O CSV deve conter entre 1 e 500 contatos.');
+  return '\uFEFF' + campaignCsvText(rows.map(r => [r.cnpj, r.nome, r.whatsapp]), ['Id Contato', 'Nome completo', 'Whatsapp']);
+}
+function campaignDownload(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement('a'); link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function downloadCampaignCsv(filename, text) { campaignDownload(filename, text.startsWith('\uFEFF') ? text : '\uFEFF' + text, 'text/csv;charset=utf-8;'); }
+function campaignRegisterExport(plan, day, groups) {
+  const now = new Date().toISOString();
+  groups.forEach(id => { const previous = day.exports[id]; day.exports[id] = { firstAt:previous?.firstAt || now, lastAt:now, count:(previous?.count || 0) + 1, filename:campaignFileName(id, plan, day) }; });
+}
+async function exportCampaignCsv(group) {
+  const plan = _campaignPlan, day = campaignCurrentDay();
+  if (!plan || !day || !CAMPAIGN_GROUPS.some(g => g.id === group) || !day.groups[group].length) return toast('Este grupo não possui registros neste dia.', 'warn');
+  try {
+    campaignAssertPlan(plan);
+    downloadCampaignCsv(campaignFileName(group, plan, day), campaignDispatchCsv(plan, day, group));
+    campaignRegisterExport(plan, day, [group]); renderCampaignPlan(); await campaignSavePlan();
+    toast('CSV gerado. O registro de exportação não confirma o envio da campanha.', 'success');
+  } catch (error) { toast(error.message, 'error'); }
+}
+// ZIP sem dependência externa: entradas UTF-8, método STORE e CRC32.
+function campaignZip(entries) {
+  const encoder = new TextEncoder(), parts = [], central = []; let offset = 0, centralSize = 0;
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crcTable[n] = c >>> 0; }
+  function crc32(bytes) { let c = 0xffffffff; for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  const now = new Date(), dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1), dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name), data = typeof entry.content === 'string' ? encoder.encode(entry.content) : entry.content, crc = crc32(data);
+    const local = new Uint8Array(30 + name.length), lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true); lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true); lv.setUint16(26, name.length, true); local.set(name, 30);
+    parts.push(local, data);
+    const cent = new Uint8Array(46 + name.length), cv = new DataView(cent.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true); cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true); cent.set(name, 46);
+    central.push(cent); centralSize += cent.length; offset += local.length + data.length;
+  }
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true); ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+  const result = new Uint8Array(offset + centralSize + end.length); let position = 0;
+  for (const part of [...parts, ...central, end]) { result.set(part, position); position += part.length; }
+  return result;
+}
+async function exportCampaignDayZip() {
+  const plan = _campaignPlan, day = campaignCurrentDay(); if (!plan || !day) return;
+  try {
+    campaignAssertPlan(plan);
+    const groups = CAMPAIGN_GROUPS.filter(g => day.groups[g.id].length);
+    const entries = groups.map(g => ({ name:campaignFileName(g.id, plan, day), content:campaignDispatchCsv(plan, day, g.id) }));
+    campaignDownload(`${campaignSafeName(plan.name)}_DIA_${String(day.index + 1).padStart(2, '0')}_LOTE_${day.lot}.zip`, campaignZip(entries), 'application/zip');
+    campaignRegisterExport(plan, day, groups.map(g => g.id)); renderCampaignPlan(); await campaignSavePlan();
+    toast(`${groups.length} CSV(s) do dia reunido(s) no ZIP.`, 'success');
+  } catch (error) { toast(error.message, 'error'); }
+}
+function exportCampaignReviewCsv() {
+  const plan = _campaignPlan; if (!plan?.review.length) return toast('Não há registros para revisão.', 'warn');
+  const headers = ['Motivo','Detalhe','CNPJ original','Nome','Whatsapp original','Filial original','Divisão original','Canal original','Arquivo de origem','Aba','Linha'];
+  const rows = plan.review.map(r => [r.motivo,r.detalhe,r.rawCnpj,r.nome,r.rawWhatsapp,r.rawFilial,r.rawDivision,r.rawCanal,r.sourceFile,r.sourceSheet,r.sourceLine]);
+  downloadCampaignCsv(`${campaignSafeName(plan.name)}_REVISAO.csv`, campaignCsvText(rows, headers));
+}
+function exportCampaignPendingCsv() {
+  const plan = _campaignPlan; if (!plan) return;
+  const index = new Map(plan.records.map(r => [r.id, r])), rows = [];
+  for (const day of plan.days) for (const group of CAMPAIGN_GROUPS) if (!day.exports[group.id]) for (const id of day.groups[group.id]) {
+    const r = index.get(id); rows.push([r.cnpj,r.nome,r.whatsapp,r.filial,r.canal === 'IN' ? 'Interno' : r.canal === 'EX' ? 'Externo' : '',r.faturamento,day.index + 1,day.lot,r.division,r.sourceFile,r.sourceSheet,r.sourceLine]);
+  }
+  if (!rows.length) return toast('Todos os contatos válidos já tiveram CSV gerado.', 'warn');
+  downloadCampaignCsv(`${campaignSafeName(plan.name)}_PENDENTES.csv`, campaignCsvText(rows, ['CNPJ','Nome do cliente','WhatsApp/Telefone','Filial','Tipo/Canal do vendedor','Valor comprado / faturamento','Dia planejado','Lote','Divisão','Arquivo de origem','Aba','Linha']));
+}
+function exportCampaignPlanCsv() {
+  const plan = _campaignPlan; if (!plan) return;
+  const rows = [];
+  for (const day of plan.days) for (const g of CAMPAIGN_GROUPS) {
+    const e = day.exports[g.id]; rows.push([day.index + 1,day.lot,g.label,day.groups[g.id].length,e ? 'CSV gerado' : day.groups[g.id].length ? 'A gerar' : 'Sem contatos',e?.firstAt || '',e?.lastAt || '',e?.count || 0,day.groups[g.id].length ? campaignFileName(g.id, plan, day) : '']);
+  }
+  downloadCampaignCsv(`${campaignSafeName(plan.name)}_PLANEJAMENTO.csv`, campaignCsvText(rows, ['Dia','Lote','Grupo','Contatos','Situação','Primeira geração (UTC)','Última geração (UTC)','Gerações','Arquivo']));
+}
+function exportCampaignBackup() {
+  if (!_campaignPlan) return;
+  try { campaignAssertPlan(_campaignPlan); campaignDownload(`${campaignSafeName(_campaignPlan.name)}_CONTROLE.json`, JSON.stringify(_campaignPlan), 'application/json;charset=utf-8;'); toast('Controle completo gerado para continuar este planejamento.', 'success'); }
+  catch (error) { toast(error.message, 'error'); }
+}
+async function restoreCampaignBackup(event) {
+  const file = event.target.files?.[0]; event.target.value = '';
+  if (!file || _campaignBusy) return;
+  const epoch = _campaignEpoch;
+  _campaignBusy = true; renderCampaignControls();
+  try {
+    if (file.size > 50 * 1024 * 1024) throw new Error('O arquivo de controle excede 50 MB.');
+    const plan = JSON.parse(await file.text()); campaignAssertPlan(plan);
+    if (epoch !== _campaignEpoch) return;
+    if (_campaignPlan && !window.confirm('Substituir o planejamento atual pelo controle selecionado? Salve o controle atual antes, se precisar mantê-lo.')) return;
+    _campaignPlan = plan; campaignApplyForm(plan); renderCampaignPlan(); await campaignSavePlan();
+    campaignSetStatus('Controle restaurado com os mesmos dias, clientes e registros de exportação.'); toast('Planejamento restaurado.', 'success');
+  } catch (error) {
+    if (epoch === _campaignEpoch) { campaignSetStatus('Não foi possível restaurar: ' + error.message, 'error'); toast('Controle inválido ou incompatível. O planejamento atual foi mantido.', 'error'); }
+  } finally {
+    if (epoch === _campaignEpoch) { _campaignBusy = false; renderCampaignPlan(); }
+  }
+}
+function campaignApplyForm(plan) {
+  if (!campaignEl('campGenName')) return;
+  campaignEl('campGenName').value = plan?.name || ''; campaignEl('campGenLot').value = plan ? String(plan.lotStart).padStart(3, '0') : '001';
+  campaignEl('campDailyLimit').value = plan?.settings.dailyLimit || CAMPAIGN_CONFIG.LIMITE_DIARIO;
+  campaignEl('campTarget').value = plan?.settings.target || CAMPAIGN_CONFIG.META_CAMPANHA;
+  campaignEl('campRedistribute').checked = plan?.settings.redistribute ?? true; campaignEl('campPriority').value = plan?.settings.priority || 'revenue';
+  campaignEl('campaignFile').value = ''; campaignEl('campaignFileTxt').textContent = plan ? 'Bases registradas no planejamento' : 'Selecionar XLS / XLSX / CSV';
+  campaignEl('campaignFileLabel').classList.toggle('has-file', !!plan);
+}
+
+// IndexedDB guarda só o plano ativo, separado pela conta autenticada.
+function campaignOpenDb() {
+  if (_campaignDb) return _campaignDb;
+  _campaignDb = new Promise((resolve, reject) => {
+    if (!globalThis.indexedDB) return reject(new Error('Armazenamento local indisponível.'));
+    const request = indexedDB.open('orbit-campaign-plans-v2', 1);
+    request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains('plans')) request.result.createObjectStore('plans'); };
+    request.onsuccess = () => { const db = request.result; db.onversionchange = () => { db.close(); _campaignDb = null; }; resolve(db); };
+    request.onerror = () => reject(request.error || new Error('Falha no armazenamento local.'));
+    request.onblocked = () => reject(new Error('Feche outra aba antiga do gerador e tente novamente.'));
+  }).catch(error => { _campaignDb = null; throw error; });
+  return _campaignDb;
+}
+async function campaignDbOperation(action, owner, value) {
+  const db = await campaignOpenDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('plans', action === 'get' ? 'readonly' : 'readwrite');
+    const store = tx.objectStore('plans'); const request = action === 'get' ? store.get(owner) : action === 'delete' ? store.delete(owner) : store.put(value, owner);
+    let result; request.onsuccess = () => { result = request.result; }; tx.oncomplete = () => resolve(result); tx.onerror = () => reject(tx.error || new Error('Não foi possível salvar.')); tx.onabort = () => reject(tx.error || new Error('Gravação interrompida.'));
   });
 }
-
-async function processCampaignFile() {
-  const file = document.getElementById('campaignFile').files?.[0];
-  if (!file) return toast('Selecione a base para processar.', 'warn');
-  if (!validateFileExtension(file, ['csv','xls','xlsx'], 'Gerador de Campanhas')) return;
-  const camp = document.getElementById('campGenName').value.trim();
-  if (!camp) return toast('Informe o nome da campanha.', 'warn');
-
-  const btn = document.getElementById('btnProcessCampaign');
-  const status = document.getElementById('campaignStatus');
-  btn.disabled = true; btn.classList.add('is-loading'); btn.textContent = 'Processando...';
-  btn.setAttribute('aria-busy', 'true');
-  status.style.display = 'none';
-
+function campaignSavePlan() {
+  if (!_campaignPlan) return Promise.resolve(false);
+  if (!_campaignOwner) { campaignStorageMessage('Sessão temporária: baixe o controle para continuar em outro momento.', true); return Promise.resolve(false); }
+  const owner = _campaignOwner, snapshot = structuredClone(_campaignPlan), epoch = _campaignEpoch;
+  _campaignWrites = _campaignWrites.catch(() => {}).then(async () => {
+    try { await campaignDbOperation('put', owner, snapshot); if (epoch === _campaignEpoch) campaignStorageMessage('Planejamento salvo neste navegador para a sua conta. Baixe o controle para usar em outro navegador ou computador.'); return true; }
+    catch (_) { if (epoch === _campaignEpoch) campaignStorageMessage('Não foi possível salvar automaticamente neste navegador. Baixe o controle JSON antes de fechar.', true); return false; }
+  });
+  return _campaignWrites;
+}
+async function campaignSetAccount(email) {
+  const owner = String(email || '').trim().toLowerCase();
+  if (owner === _campaignOwner) return;
+  _campaignOwner = owner; _campaignEpoch++; const epoch = _campaignEpoch;
+  _campaignPlan = null; _campaignBusy = !!owner; campaignApplyForm(null); renderCampaignPlan(); campaignSetStatus('');
+  if (!owner) { campaignStorageMessage('O controle pode ser salvo para continuar depois.'); return; }
+  campaignStorageMessage('Verificando planejamento salvo para a sua conta...');
   try {
-    const sourceRows = await campaignReadFile(file);
-    const h = campaignMapHeaders(sourceRows);
-    _campaignGroups = { oi:[], oe:[], di:[], de:[] };
-    _campaignReview = [];
-
-    const candidates = [];
-    for (let idx=0; idx<sourceRows.length; idx++) {
-      const r = sourceRows[idx];
-      const rawCnpj = r[h.cnpj];
-      const rawWhatsapp = r[h.whatsapp];
-      const cnpj = campaignNormalizeCnpj(rawCnpj);
-      const filial = campaignNormalizeFilial(r[h.filial]);
-      const canal = campaignNormalizeCanal(r[h.canal]);
-      const nome = String(r[h.nome] ?? '').trim().replace(/\s+/g,' ');
-      const whatsapp = campaignNormalizeWhatsapp(rawWhatsapp);
-      const faturamento = campaignParseMoney(r[h.faturamento]);
-      const base = {idx:idx+2,rawCnpj,rawWhatsapp,cnpj,filial,canal,nome,whatsapp,faturamento};
-
-      if (!cnpj) { campaignReasonPush(base,'CNPJ inválido','Não foi possível formatar para 14 dígitos'); continue; }
-      if (!nome) { campaignReasonPush(base,'Nome vazio'); continue; }
-      if (!whatsapp) { campaignReasonPush(base,'WhatsApp vazio/inválido','Esperado 55 + DDD + número'); continue; }
-      if (filial === '90') { campaignReasonPush(base,'Vonder excluído','Filial 90'); continue; }
-      if (filial !== '01' && filial !== '80') { campaignReasonPush(base,'Filial não identificada',filial || 'vazia'); continue; }
-      if (!canal) { campaignReasonPush(base,'Canal não identificado',String(r[h.canal] ?? '')); continue; }
-
-      const group = filial === '01' ? (canal === 'IN' ? 'oi' : 'oe') : (canal === 'IN' ? 'di' : 'de');
-      candidates.push({...base,group});
-    }
-
-    // Prioriza maior faturamento. Em caso de CNPJ repetido, mantém o registro de maior valor.
-    candidates.sort((a,b)=>b.faturamento-a.faturamento);
-    const seenCnpj = new Set();
-    const unique = [];
-    for (const r of candidates) {
-      if (seenCnpj.has(r.cnpj)) { campaignReasonPush(r,'CNPJ duplicado','Mantido o registro de maior faturamento'); continue; }
-      seenCnpj.add(r.cnpj); unique.push(r);
-    }
-
-    // Separa e limita cada grupo a 500.
-    for (const key of ['oi','oe','di','de']) {
-      const arr = unique.filter(r=>r.group===key).sort((a,b)=>b.faturamento-a.faturamento);
-      const selected = arr.slice(0,500);
-      const overflow = arr.slice(500);
-      _campaignGroups[key] = selected.map(r=>({cnpj:r.cnpj,nome:r.nome,whats:r.whatsapp,faturamento:r.faturamento}));
-      overflow.forEach(r=>campaignReasonPush(r,'Excedente acima de 500','Ficou fora do lote atual'));
-    }
-
-    const ready = Object.values(_campaignGroups).reduce((s,a)=>s+a.length,0);
-    document.getElementById('camp-total').textContent = sourceRows.length.toLocaleString('pt-BR');
-    document.getElementById('camp-ok').textContent = ready.toLocaleString('pt-BR');
-    document.getElementById('camp-pend').textContent = _campaignReview.length.toLocaleString('pt-BR');
-    document.getElementById('out-oi').textContent = _campaignGroups.oi.length.toLocaleString('pt-BR');
-    document.getElementById('out-oe').textContent = _campaignGroups.oe.length.toLocaleString('pt-BR');
-    document.getElementById('out-di').textContent = _campaignGroups.di.length.toLocaleString('pt-BR');
-    document.getElementById('out-de').textContent = _campaignGroups.de.length.toLocaleString('pt-BR');
-
-    renderCampaignPending();
-    renderCampaignPreview();
-    status.textContent = `✓ ${sourceRows.length.toLocaleString('pt-BR')} linhas lidas. ${ready.toLocaleString('pt-BR')} prontas para disparo e ${_campaignReview.length.toLocaleString('pt-BR')} em revisão/exclusão.`;
-    status.style.display = 'block'; status.classList.add('show'); status.style.color='var(--accent)';
-    toast('Base processada com sucesso.', 'success');
-  } catch (err) {
-    console.error(err);
-    status.textContent = '⚠ ' + (err.message || 'Erro ao processar arquivo.');
-    status.style.display = 'block'; status.classList.add('show'); status.style.color='var(--danger)';
-    toast(err.message || 'Erro ao processar arquivo.', 'error');
-  } finally {
-    btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = 'Processar base';
-    btn.removeAttribute('aria-busy');
+    await _campaignWrites.catch(() => {});
+    const saved = await campaignDbOperation('get', owner);
+    if (epoch !== _campaignEpoch) return;
+    if (saved) { campaignAssertPlan(saved); _campaignPlan = saved; campaignApplyForm(saved); campaignSetStatus('Planejamento anterior restaurado. Gere os CSVs do dia desejado ou baixe o controle.'); }
+    campaignStorageMessage(saved ? 'Planejamento restaurado deste navegador.' : 'O planejamento será salvo automaticamente neste navegador para a sua conta.');
+  } catch (_) { if (epoch === _campaignEpoch) campaignStorageMessage('Armazenamento local indisponível ou controle incompatível. Use Salvar/Restaurar controle para continuar.', true); }
+  finally { if (epoch === _campaignEpoch) { _campaignBusy = false; renderCampaignPlan(); } }
+}
+async function resetCampaignGenerator() {
+  if (_campaignBusy) return;
+  if (_campaignPlan && !window.confirm('Limpar o planejamento e seu controle salvo neste navegador? Baixe o controle antes se precisar continuar depois.')) return;
+  const owner = _campaignOwner; _campaignEpoch++; _campaignPlan = null; _campaignBusy = false;
+  campaignApplyForm(null); renderCampaignPlan(); campaignSetStatus('');
+  if (owner) {
+    _campaignWrites = _campaignWrites.catch(() => {}).then(() => campaignDbOperation('delete', owner));
+    try { await _campaignWrites; campaignStorageMessage('Planejamento limpo. Selecione as bases da nova semana.'); }
+    catch (_) { campaignStorageMessage('A tela foi limpa, mas o controle anterior pode continuar salvo. Verifique antes de fechar.', true); }
   }
 }
-
-function renderCampaignPending() {
-  const reasons = [
-    'CNPJ inválido','Nome vazio','WhatsApp vazio/inválido','Filial não identificada',
-    'Canal não identificado','Vonder excluído','CNPJ duplicado','Excedente acima de 500'
-  ];
-  const counts = Object.fromEntries(reasons.map(r=>[r,0]));
-  _campaignReview.forEach(r=>{ if (counts[r.motivo] !== undefined) counts[r.motivo]++; });
-  document.getElementById('campPendingList').innerHTML = reasons.map(r=>{
-    const n=counts[r]||0, cls=n?' fail-row':'';
-    return `<div class="status-row${cls}"><span class="status-name-txt">${escapeHtml(r)}</span><span class="status-num${n?' s-red':''}">${n.toLocaleString('pt-BR')}</span></div>`;
-  }).join('');
-}
-
-function renderCampaignPreview() {
-  const group = document.getElementById('campPreviewGroup')?.value || 'oi';
-  const rows = (_campaignGroups[group] || []).slice(0,50);
-  const body = document.getElementById('campaignPreviewBody');
-  if (!body) return;
-  if (!rows.length) {
-    body.innerHTML='<tr><td colspan="3" style="padding:1.5rem;text-align:center;color:var(--text-muted)">Nenhum registro neste grupo.</td></tr>';
-    return;
-  }
-  body.innerHTML = rows.map(r=>`<tr>
-    <td style="padding:.62rem .7rem;border-bottom:1px solid var(--border);font-family:monospace">${escapeHtml(r.cnpj)}</td>
-    <td style="padding:.62rem .7rem;border-bottom:1px solid var(--border)">${escapeHtml(r.nome)}</td>
-    <td style="padding:.62rem .7rem;border-bottom:1px solid var(--border);font-family:monospace">${escapeHtml(r.whats)}</td>
-  </tr>`).join('');
-}
-
-function resetCampaignGenerator() {
-  document.getElementById('campGenName').value='';
-  document.getElementById('campGenLot').value='001';
-  document.getElementById('campaignFile').value='';
-  document.getElementById('campaignFileTxt').textContent='Selecionar XLS / XLSX / CSV';
-  document.getElementById('campaignFileLabel').classList.remove('has-file');
-  document.getElementById('campaignStatus').style.display='none';
-  ['camp-total','camp-ok','camp-pend','out-oi','out-oe','out-di','out-de'].forEach(id=>document.getElementById(id).textContent='0');
-  _campaignGroups={oi:[],oe:[],di:[],de:[]}; _campaignReview=[]; _campaignHeaders={};
-  renderCampaignPending(); renderCampaignPreview();
-}
-
-function campaignCsvEscape(v) {
-  const s=String(v ?? '');
-  if (/[;"\n\r]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
-  return s;
-}
-
-function campaignFileName(group) {
-  const camp=(document.getElementById('campGenName').value||'CAMPANHA').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ');
-  const lot=(document.getElementById('campGenLot').value||'001').trim().padStart(3,'0');
-  const map={oi:'IN OSTEN',oe:'EX OSTEN',di:'IN DISMATAL',de:'EX DISMATAL'};
-  return `${camp}_${lot} - ${map[group]}.csv`;
-}
-
-function downloadCampaignCsv(filename, csvText) {
-  const blob = new Blob(['\ufeff' + csvText], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function exportCampaignCsv(group) {
-  const rows = _campaignGroups[group] || [];
-  if (!rows.length) {
-    toast('Este grupo não possui registros para exportar.', 'warn');
-    return;
-  }
-  // O layout de saída mantém somente as três colunas exigidas pela campanha.
-  const header = 'Id Contato;Nome completo;Whatsapp';
-  const contents = rows.map(row => [row.cnpj, row.nome, row.whats]
-    .map(campaignCsvEscape).join(';'));
-  const filename = campaignFileName(group);
-  downloadCampaignCsv(filename, [header, ...contents].join('\r\n'));
-  toast('CSV gerado: ' + filename, 'success');
-}
-
-function exportCampaignReviewCsv() {
-  if (!_campaignReview.length) {
-    toast('Não há registros de revisão para exportar.', 'warn');
-    return;
-  }
-  const header = ['Motivo', 'Detalhe', 'CNPJ original', 'Nome', 'Whatsapp', 'Filial', 'Canal'];
-  const contents = _campaignReview.map(row => [
-    row.motivo, row.detalhe, row.cnpj, row.nome, row.whatsapp, row.filial, row.canal,
-  ].map(campaignCsvEscape).join(';'));
-  const campaign = (document.getElementById('campGenName').value || 'CAMPANHA')
-    .trim().replace(/\s+/g, '_');
-  const lot = (document.getElementById('campGenLot').value || '001')
-    .trim().padStart(3, '0');
-  downloadCampaignCsv(`${campaign}_${lot}_REVISAO.csv`, [header.join(';'), ...contents].join('\r\n'));
-}
+campaignEl('campaignFile')?.addEventListener('change', event => {
+  const files = [...(event.target.files || [])];
+  campaignEl('campaignFileTxt').textContent = files.length ? files.map(f => f.name).join(', ') : 'Selecionar XLS / XLSX / CSV';
+  campaignEl('campaignFileLabel').classList.toggle('has-file', !!files.length);
+});
+campaignEl('campGenLot')?.addEventListener('input', event => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6); });
+renderCampaignPlan();
 
 
 /* ═══════════════════════════════════════════════════
