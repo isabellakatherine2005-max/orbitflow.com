@@ -5,9 +5,6 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Orbit Analytics | Enterprise</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ═══════════════════════════════════════════════════
@@ -3542,6 +3539,416 @@ html body #page-cnpj .cnpj-map-btn:focus-visible{
 @media(prefers-reduced-motion:reduce){#page-campaigns .cg-button{transition:none}#page-campaigns .is-loading::before{animation:none}}
 
 </style>
+<style id="orbit-robot-filter-fix">
+#page-robot .rb-controls{
+  grid-template-columns:repeat(3,minmax(0,1fr)) repeat(3,minmax(145px,.78fr)) !important;
+  align-items:start;
+}
+#page-robot .rb-controls .rb-label{min-width:0}
+@media(max-width:1180px){
+  #page-robot .rb-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:820px){
+  #page-robot .rb-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:540px){
+  #page-robot .rb-controls{grid-template-columns:1fr!important}
+}
+</style>
+
+<style id="rb-commercial-friendly-ui">
+/* Camada de usabilidade comercial: textos claros, hierarquia e orientação por etapa. */
+#page-robot .rb-user-flow{display:flex;align-items:center;gap:10px;padding:13px 16px;margin:0 0 16px;background:#fff;border:1px solid #e5e8ed;border-radius:11px}
+#page-robot .rb-user-flow-item{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+#page-robot .rb-user-flow-item>span{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#fff4d2;color:#795800;font-size:11px;font-weight:800}
+#page-robot .rb-user-flow-item strong{display:block;color:#303846;font-size:10.5px;font-weight:750;line-height:1.3}
+#page-robot .rb-user-flow-item small{display:block;margin-top:2px;color:#818a96;font-size:9.5px}
+#page-robot .rb-user-flow>i{width:22px;height:1px;flex:0 0 22px;background:#dfe3e9}
+#page-robot .rb-field-help{display:block;margin-top:5px;color:#87909c;font-size:9.5px;font-weight:450;line-height:1.4}
+#page-robot .rb-controls{row-gap:15px}
+#page-robot .rb-preflight-header h3{font-size:12px}
+#page-robot .rb-ready-note{font-size:10px;color:#6f7a88}
+#page-robot .rb-upload-modern:focus-visible,#page-robot .rb-campaign:focus-visible,#page-robot button.rb-button:focus-visible,#page-robot .rb-multi-toggle:focus-visible{outline:3px solid rgba(220,171,35,.35);outline-offset:2px}
+#page-robot .rb-multi-toggle{font-weight:650}
+#page-robot .rb-info{gap:8px}
+#page-robot .rb-info:before{content:'i';display:grid;place-items:center;flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#e9edf2;color:#536071;font-size:10px;font-weight:800}
+#page-robot .rb-toolbar .rb-primary{min-width:174px;min-height:42px;font-size:12px}
+#page-robot .rb-empty h3{margin-bottom:7px}
+#page-robot .rb-history-head p{margin-top:4px}
+@media(max-width:760px){#page-robot .rb-user-flow{align-items:flex-start;flex-wrap:wrap;gap:12px}#page-robot .rb-user-flow-item{flex:1 1 calc(50% - 12px)}#page-robot .rb-user-flow>i{display:none}}
+@media(max-width:520px){#page-robot .rb-user-flow{padding:12px}#page-robot .rb-user-flow-item{flex-basis:100%}}
+</style>
+<style id="rb-order-summary-refinement">
+/* Resumo do pedido: leitura rápida e hierarquia visual inspirada na referência */
+#page-robot .rb-order-summary{
+  margin-top:20px;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #dfe4ec;
+  border-radius:9px;
+}
+#page-robot .rb-order-summary .rb-preflight-header{
+  padding:0 15px;
+  margin:0;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#fff;
+}
+#page-robot .rb-order-summary .rb-preflight-header h3{
+  font-size:14px;
+  font-weight:750;
+  color:#172033;
+  letter-spacing:-.02em;
+}
+#page-robot .rb-order-summary #rbReadyLabel{
+  color:#68778b;
+  font-size:11px;
+  font-weight:500;
+  text-align:right;
+}
+#page-robot .rb-order-summary .rb-preflight-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  border-top:1px solid #e3e8ef;
+}
+#page-robot .rb-order-summary .rb-preflight-grid>div{
+  min-width:0;
+  min-height:78px;
+  padding:12px 15px;
+  border-right:1px solid #e3e8ef;
+  border-bottom:1px solid #e3e8ef;
+  background:#fff;
+}
+#page-robot .rb-order-summary .rb-preflight-grid>div:nth-child(4n){border-right:0}
+#page-robot .rb-order-summary .rb-preflight-grid>div:nth-last-child(-n+4){border-bottom:0}
+#page-robot .rb-order-summary .rb-preflight-grid span{
+  display:block;
+  margin-bottom:4px;
+  color:#718096;
+  font-size:11px;
+  font-weight:400;
+}
+#page-robot .rb-order-summary .rb-preflight-grid strong{
+  display:block;
+  color:#182235;
+  font-size:12px;
+  line-height:1.45;
+  font-weight:650;
+  overflow-wrap:anywhere;
+}
+@media(max-width:900px){
+  #page-robot .rb-order-summary .rb-preflight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-child(4n){border-right:1px solid #e3e8ef}
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-child(2n){border-right:0}
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-last-child(-n+4){border-bottom:1px solid #e3e8ef}
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-last-child(-n+2){border-bottom:0}
+}
+@media(max-width:560px){
+  #page-robot .rb-order-summary .rb-preflight-header{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 14px;gap:3px}
+  #page-robot .rb-order-summary .rb-preflight-grid{grid-template-columns:1fr}
+  #page-robot .rb-order-summary .rb-preflight-grid>div,
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-child(2n),
+  #page-robot .rb-order-summary .rb-preflight-grid>div:nth-child(4n){border-right:0;border-bottom:1px solid #e3e8ef}
+  #page-robot .rb-order-summary .rb-preflight-grid>div:last-child{border-bottom:0}
+}
+</style>
+
+<style id="rb-excel-filter-layout">
+/* Filtros simples, no padrão de planilhas: rótulo, campo e ordenação compacta. */
+#page-robot .rb-controls.rb-excel-controls{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:18px 16px!important;
+  align-items:start!important;
+  margin-top:18px!important;
+}
+#page-robot .rb-excel-controls .rb-filter-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+#page-robot .rb-excel-controls .rb-label{display:block;margin:0;color:#303946;font-size:12px;font-weight:650;line-height:1.35}
+#page-robot .rb-excel-controls .rb-multi{width:100%;min-width:0}
+#page-robot .rb-excel-controls .rb-multi-chips,
+#page-robot .rb-excel-controls input.rb-input{width:100%;min-height:42px!important;height:42px;margin:0!important;border:1px solid #cfd6df!important;border-radius:6px!important;background:#fff!important;box-shadow:none!important}
+#page-robot .rb-excel-controls input.rb-input{padding:0 12px!important;font-size:13px!important;color:#263241!important}
+#page-robot .rb-excel-controls input.rb-input::placeholder{color:#9aa3af}
+#page-robot .rb-excel-controls .rb-multi-chips{padding:5px 8px!important;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#page-robot .rb-excel-controls .rb-chip{font-size:11px;padding:4px 7px;border-radius:4px}
+#page-robot .rb-excel-controls .rb-multi-toggle{font-size:12px;padding:5px 4px;color:#536171}
+#page-robot .rb-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+#page-robot .rb-sort-select{width:auto;max-width:154px;height:27px;padding:0 22px 0 7px;border:1px solid #d7dde5;border-radius:5px;background-color:#fff;color:#596575;font:500 10px inherit;cursor:pointer;white-space:nowrap}
+#page-robot .rb-sort-select:focus{outline:2px solid rgba(211,163,36,.22);border-color:#bd982e}
+#page-robot .rb-excel-controls .rb-financial-filter input{margin-top:0!important}
+#page-robot .rb-excel-controls .rb-multi-menu{z-index:30}
+#page-robot .rb-excel-controls .rb-multi-chips:focus-within,
+#page-robot .rb-excel-controls input.rb-input:focus{outline:0!important;border-color:#b99535!important;box-shadow:0 0 0 2px rgba(211,163,36,.13)!important}
+@media(max-width:980px){#page-robot .rb-controls.rb-excel-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#page-robot .rb-controls.rb-excel-controls{grid-template-columns:1fr!important;gap:13px!important}#page-robot .rb-sort-select{max-width:170px}}
+</style>
+
+<style id="rb-filter-layout-stability">
+/*
+ * Correção estrutural dos filtros:
+ * - cada filtro ocupa sua própria célula do grid;
+ * - seleções múltiplas podem crescer verticalmente;
+ * - a segunda linha só começa depois da maior célula da primeira;
+ * - chips longos quebram linha sem invadir os campos vizinhos.
+ */
+#page-robot .rb-controls.rb-excel-controls {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  grid-auto-rows: minmax(min-content, auto) !important;
+  align-items: start !important;
+  column-gap: 18px !important;
+  row-gap: 22px !important;
+  width: 100% !important;
+}
+#page-robot .rb-excel-controls > .rb-filter-field {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-self: stretch !important;
+  align-self: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  position: relative;
+}
+#page-robot .rb-excel-controls .rb-label,
+#page-robot .rb-excel-controls .rb-filter-heading {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#page-robot .rb-excel-controls .rb-filter-heading {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px 10px !important;
+  min-height: 27px !important;
+}
+#page-robot .rb-excel-controls .rb-filter-heading .rb-label {
+  flex: 1 1 145px !important;
+  line-height: 1.35 !important;
+}
+#page-robot .rb-excel-controls .rb-sort-select {
+  flex: 0 1 156px !important;
+  width: 156px !important;
+  max-width: 46% !important;
+  min-width: 112px !important;
+  height: 30px !important;
+  font-size: 11px !important;
+  line-height: normal !important;
+}
+#page-robot .rb-excel-controls .rb-multi,
+#page-robot .rb-excel-controls .rb-multi-chips {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#page-robot .rb-excel-controls .rb-multi-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
+  gap: 5px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  max-height: none !important;
+  padding: 6px 8px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#page-robot .rb-excel-controls .rb-chip {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  line-height: 1.35 !important;
+  box-sizing: border-box !important;
+}
+#page-robot .rb-excel-controls .rb-chip button {
+  flex: 0 0 auto !important;
+  margin-left: 2px !important;
+}
+#page-robot .rb-excel-controls .rb-multi-toggle {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere !important;
+}
+#page-robot .rb-excel-controls input.rb-input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+#page-robot .rb-excel-controls .rb-multi-menu {
+  top: calc(100% + 4px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 980px) {
+  #page-robot .rb-controls.rb-excel-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 15px !important;
+    row-gap: 18px !important;
+  }
+}
+@media (max-width: 600px) {
+  #page-robot .rb-controls.rb-excel-controls {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 15px !important;
+  }
+  #page-robot .rb-excel-controls .rb-filter-heading {
+    align-items: flex-start !important;
+  }
+  #page-robot .rb-excel-controls .rb-sort-select {
+    flex: 0 0 150px !important;
+    max-width: 150px !important;
+  }
+}
+</style>
+
+<style id="orbit-executive-polish-v1">
+/* Camada exclusivamente visual (acabamento executivo). Nenhum HTML, evento ou script alterado.
+   Para desfazer, basta remover este bloco <style>. */
+:root,[data-theme="light"]{
+  --bg:#F5F6F8;--surface:#FFFFFF;--surface-2:#F9FAFB;--surface-3:#EFF1F4;
+  --border:#E4E7EC;--border-2:#D0D5DD;
+  --text:#101828;--text-2:#344054;--text-muted:#667085;
+  --primary:#E5AE0C;--primary-dim:#FDF4D7;--primary-glow:rgba(229,174,12,.18);
+  --ex-gold:#E5AE0C;--ex-gold-hover:#D49F06;--ex-ink:#0E1320;--ex-ink-2:#161C2B;
+  --ex-shadow:0 1px 2px rgba(16,24,40,.05);--ex-shadow-md:0 4px 14px -6px rgba(16,24,40,.12);
+  --font-body:'Inter','Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif!important;
+  --font-display:'Inter','Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif!important;
+  --radius:10px;--radius-sm:8px;
+}
+html,html body,html body button,html body input,html body select,html body textarea{
+  font-family:'Inter','Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif!important;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+}
+html body{font-feature-settings:"cv11","ss01","tnum" 0;letter-spacing:-.003em}
+html body ::selection{background:rgba(229,174,12,.28)}
+html body ::-webkit-scrollbar{width:8px;height:8px}
+html body ::-webkit-scrollbar-thumb{background:#CDD2DA;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+
+/* ── Menu lateral ── */
+html body #appScreen .sidebar{background:linear-gradient(180deg,#0E1320 0%,#0B0F19 100%)!important;border-right:1px solid #1C2333!important}
+html body #appScreen .sidebar-brand{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:2px;min-height:64px!important;padding:16px 20px!important;border-bottom:1px solid rgba(255,255,255,.07)!important;cursor:pointer}
+html body #appScreen .sidebar-brand:not(:has(*)){display:flex!important;font-size:0}
+html body #appScreen .sidebar-brand:not(:has(*))::before{content:"ORBIT";font-size:15px;font-weight:700;letter-spacing:.24em;color:#FFFFFF;line-height:1.2}
+html body #appScreen .sidebar-brand:not(:has(*))::after{content:"Analytics · Enterprise";font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#C9A227;line-height:1.3}
+html body #appScreen .sidebar-nav{padding:14px 10px!important;gap:2px!important}
+html body #appScreen .sidebar .nav-section-label{color:#6B7690!important;font-size:10px!important;font-weight:600!important;letter-spacing:.14em!important;padding-left:10px;margin-bottom:6px}
+html body #appScreen .sidebar .nav-item{position:relative;color:#B4BCCB!important;font-size:13px!important;font-weight:500!important;min-height:36px!important;padding:8px 10px!important;border-radius:7px!important;border:0!important;margin-bottom:1px;letter-spacing:0!important;box-shadow:none!important;transition:background-color .15s ease,color .15s ease!important}
+html body #appScreen .sidebar .nav-item svg{color:#7F8AA3!important;stroke-width:2!important;flex-shrink:0;transition:color .15s ease}
+html body #appScreen .sidebar .nav-item:hover:not(.active){background:rgba(255,255,255,.05)!important;color:#FFFFFF!important}
+html body #appScreen .sidebar .nav-item:hover:not(.active) svg{color:#D5DAE4!important}
+html body #appScreen .sidebar .nav-item.active{background:rgba(255,255,255,.08)!important;color:#FFFFFF!important;font-weight:600!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
+html body #appScreen .sidebar .nav-item.active svg{color:#E5AE0C!important}
+html body #appScreen .sidebar .nav-item.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;height:auto;border-radius:0 3px 3px 0;background:#E5AE0C!important;opacity:1;transform:none}
+html body #appScreen .sidebar-profile{border-top:1px solid rgba(255,255,255,.07)!important}
+html body #appScreen .sidebar .profile-card{border-radius:8px;transition:background-color .15s ease}
+html body #appScreen .sidebar .profile-card:hover{background:rgba(255,255,255,.05)!important}
+html body #appScreen .sidebar .profile-name{color:#FFFFFF!important;font-size:13px!important;font-weight:600!important}
+html body #appScreen .sidebar .profile-role{color:#7F8AA3!important;font-size:11px!important}
+html body #appScreen .sidebar .avatar-wrap{background:#1B2233!important;border:1px solid rgba(229,174,12,.55)!important;color:#F1C232!important}
+html body #appScreen .sidebar .avatar-initials{color:#F1C232!important;font-weight:600!important}
+html body #appScreen .sidebar .btn-logout-sm{color:#7F8AA3!important;border-radius:6px}
+html body #appScreen .sidebar .btn-logout-sm:hover{color:#FFFFFF!important;background:rgba(255,255,255,.08)!important}
+
+/* ── Topo ── */
+html body #appScreen .topbar{background:rgba(255,255,255,.92)!important;backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--border)!important;box-shadow:none!important}
+html body #appScreen .topbar-title{font-size:14px!important;font-weight:600!important;color:var(--text)!important;letter-spacing:-.01em!important}
+html body #appScreen .live-dot{background:#FFFFFF!important;border:1px solid var(--border)!important;color:var(--text-2)!important;font-size:10px!important;font-weight:600!important;letter-spacing:.1em!important;padding:4px 10px!important;border-radius:999px!important;box-shadow:var(--ex-shadow)}
+html body #appScreen .live-dot::before{background:#12B76A!important;box-shadow:0 0 0 3px rgba(18,183,106,.16)}
+
+/* ── Títulos e textos ── */
+html body #appScreen :is(.dash-greeting,.cnpj-page-heading h1,.history-title,.profile-title,.page-title,.cp-title,#page-campaigns h1,#page-history h1,#page-profile h1){font-size:24px!important;font-weight:600!important;letter-spacing:-.022em!important;line-height:1.25!important;color:var(--text)!important}
+html body #appScreen :is(.dash-date,.dash-subtitle){font-style:normal!important;color:var(--text-muted)!important;font-size:13px!important}
+html body #appScreen :is(.section-title,.dash-quick-title){font-size:14px!important;font-weight:600!important;letter-spacing:-.005em!important;color:var(--text)!important}
+html body #appScreen .dash-quick-title{font-size:11px!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:var(--text-muted)!important;margin-bottom:10px}
+html body #appScreen :is(.field-label,.form-label,.filter-label){font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;color:var(--text-2)!important}
+
+/* ── Cartões ── */
+html body #appScreen :is(.card,.survey-card,.cnpj-result-card,.cnpj-search-card,.cnpj-side-card,.history-card,.profile-header-section,.quick-card,.kpi-dash-card,.survey-kpi,.card.kpi-card,.cmp-kpi,.funil-card){border:1px solid var(--border)!important;border-radius:10px!important;box-shadow:var(--ex-shadow)!important}
+html body #appScreen :is(.kpi-dash-card,.survey-kpi)::before{display:none!important}
+html body #appScreen :is(.kpi-dash-card,.survey-kpi,.card.kpi-card){padding:16px 18px!important;border-bottom:1px solid var(--border)!important}
+html body #appScreen :is(.kdc-icon,.survey-kpi-icon,.qc-icon){background:var(--surface-3)!important;color:var(--text-2)!important;border-radius:8px!important}
+html body #appScreen :is(.kdc-icon,.survey-kpi-icon,.qc-icon) svg{stroke:currentColor!important;stroke-width:2!important}
+html body #appScreen :is(.kdc-value,.kpi-value,.survey-kpi-value,.cmp-kpi-val,.funil-val){font-weight:600!important;letter-spacing:-.025em!important;font-variant-numeric:tabular-nums!important;color:var(--text)!important}
+html body #appScreen :is(.kdc-label,.kpi-label,.survey-kpi-label,.cmp-kpi-label){font-size:12px!important;font-weight:500!important;color:var(--text-muted)!important}
+html body #appScreen .kdc-badge{background:var(--surface-3)!important;color:var(--text-2)!important;border-radius:999px!important;font-weight:600!important}
+html body #appScreen .quick-card{transition:border-color .15s ease,box-shadow .15s ease!important}
+html body #appScreen :is(.quick-card,.history-card):hover{background:var(--surface)!important;border-color:#C9CED8!important;box-shadow:var(--ex-shadow-md)!important}
+html body #appScreen .qc-title{font-weight:600!important;letter-spacing:-.005em}
+html body #appScreen .qc-arrow{color:var(--text-muted)!important}
+html body #appScreen .section-title svg{stroke:var(--text-muted)!important;stroke-width:2!important}
+
+/* ── Botões ── */
+html body :is(.btn-primary,.btn-accent,.btn-analyze,.btn-save,.cnpj-consult-btn,.btn-process,.survey-file-btn,.survey-pdf-btn,.rb-button.rb-primary){background:var(--ex-gold)!important;border:1px solid #CF9C05!important;color:#141414!important;font-weight:600!important;border-radius:8px!important;box-shadow:0 1px 2px rgba(16,24,40,.08),inset 0 1px 0 rgba(255,255,255,.28)!important;transition:background-color .15s ease,box-shadow .15s ease!important}
+html body :is(.btn-primary,.btn-accent,.btn-analyze,.btn-save,.cnpj-consult-btn,.btn-process,.survey-file-btn,.survey-pdf-btn,.rb-button.rb-primary):hover:not(:disabled){background:var(--ex-gold-hover)!important;color:#141414!important}
+html body #appScreen :is(.btn-new,.btn-export-uiverse,.btn-cancel,.cnpj-clear-btn,.survey-export-btn,.survey-demo-btn,.rb-button:not(.rb-primary):not(.rb-dark)){border-radius:8px!important;font-weight:500!important}
+html body :is(button,[role="button"],a,input,select,textarea):focus-visible{outline:2px solid rgba(229,174,12,.75)!important;outline-offset:2px!important}
+
+/* ── Campos ── */
+html body #appScreen :is(.form-input,.form-select,.field-input,.filter-input,.filter-select,input.rb-input,select,textarea,input[type="text"],input[type="email"],input[type="number"],input[type="search"]){border-color:var(--border-2)!important;border-radius:8px!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;font-size:13px!important}
+html body #appScreen :is(.form-input,.form-select,.field-input,.filter-input,.filter-select,input.rb-input,select,textarea,input[type="text"],input[type="email"],input[type="number"],input[type="search"]):focus{border-color:var(--ex-gold)!important;box-shadow:0 0 0 3px rgba(229,174,12,.18)!important;outline:none!important}
+html body #appScreen ::placeholder{color:#98A2B3!important;opacity:1}
+
+/* ── Tabelas ── */
+html body #appScreen table thead th{background:var(--surface-2)!important;color:var(--text-muted)!important;font-size:11px!important;font-weight:600!important;letter-spacing:.05em!important;text-transform:uppercase!important;border-bottom:1px solid var(--border)!important}
+html body #appScreen table tbody td{border-color:var(--border)!important;font-variant-numeric:tabular-nums}
+html body #appScreen table tbody tr:hover td{background:var(--surface-2)}
+
+/* ── Robô / Gerador: harmonização ── */
+html body #appScreen #page-robot{--rb-ink:#101828;--rb-sub:#667085;--rb-line:#E4E7EC;--rb-gold:#E5AE0C;--rb-soft:#FDF8E8}
+html body #appScreen #page-robot :is(.rb-panel,.rb-stat,.rb-history-row){border-color:var(--border)!important}
+html body #appScreen #page-robot .rb-kicker{color:#8A6A00!important;letter-spacing:.12em!important;font-weight:600!important}
+
+/* ── Tela de entrada ── */
+html body #authScreen{background:radial-gradient(900px 520px at 50% 8%,rgba(229,174,12,.13),transparent 62%),linear-gradient(180deg,#0E1320 0%,#080B12 100%)!important}
+html body #authScreen::before{background:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px)!important;background-size:56px 56px!important;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,transparent 72%)}
+html body #authScreen .auth-tagline{font-family:'Inter','Montserrat',system-ui,sans-serif!important;color:#EEF1F6!important;font-weight:500!important;letter-spacing:-.015em!important}
+html body #authScreen .auth-card{background:#141A28!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:14px!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.75)!important}
+html body #authScreen .ovd-login-icon{border-color:rgba(229,174,12,.55)!important;color:#F1C232!important;background:rgba(229,174,12,.08)!important}
+/* Emblema da tela de entrada: órbita dourada no lugar do símbolo de grade */
+html body #authScreen .ovd-login-icon{width:88px!important;height:88px!important;margin:0 auto 14px!important;font-size:0!important;line-height:0!important;color:transparent!important;border:0!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%226%22 y1=%228%22 x2=%2242%22 y2=%2240%22 gradientUnits=%22userSpaceOnUse%22%3E%3Cstop stop-color=%22%23F6D365%22/%3E%3Cstop offset=%221%22 stop-color=%22%23D4A72C%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22rotate%28-32 24 24%29%22%3E%3Cellipse cx=%2224%22 cy=%2224%22 rx=%2220.5%22 ry=%2214%22 stroke=%22url%28%23g%29%22 stroke-width=%222.1%22/%3E%3Ccircle cx=%2241.5%22 cy=%2216.7%22 r=%224.3%22 fill=%22%23141A2A%22/%3E%3Ccircle cx=%2241.5%22 cy=%2216.7%22 r=%222.7%22 fill=%22%23F6D365%22/%3E%3C/g%3E%3Cg stroke=%22url%28%23g%29%22 stroke-width=%222.1%22 stroke-linejoin=%22round%22%3E%3Crect x=%2214.2%22 y=%2226.2%22 width=%224.6%22 height=%226.6%22 rx=%221.2%22/%3E%3Crect x=%2221.7%22 y=%2221.6%22 width=%224.6%22 height=%2211.2%22 rx=%221.2%22/%3E%3Crect x=%2229.2%22 y=%2216.6%22 width=%224.6%22 height=%2216.2%22 rx=%221.2%22/%3E%3C/g%3E%3C/svg%3E") center/88px 88px no-repeat!important;box-shadow:none!important}
+
+html body #authScreen .ovd-login-heading h2{font-weight:600!important;letter-spacing:-.02em!important}
+html body #authScreen .field-input{border-radius:8px!important;font-size:14px!important}
+html body #authScreen .field-input:focus{border-color:var(--ex-gold)!important;box-shadow:0 0 0 3px rgba(229,174,12,.28)!important;outline:none!important}
+html body #authScreen :is(.btn-primary,.btn-accent){background:var(--ex-gold)!important;border:1px solid #CF9C05!important;color:#141414!important;font-weight:600!important;border-radius:8px!important;min-height:42px!important;font-size:14px!important}
+html body #authScreen :is(.btn-primary,.btn-accent):hover:not(:disabled){background:#F1C232!important;color:#141414!important}
+
+/* Celular: a película escura só aparece com o menu aberto */
+html body #appScreen:not(:has(#sidebar.mobile-open)) .sidebar-overlay{display:none!important}
+
+@media(prefers-reduced-motion:reduce){html body *{transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <!-- ═══════════════ AUTH ═══════════════ -->
@@ -4072,96 +4479,108 @@ html body #page-cnpj .cnpj-map-btn:focus-visible{
   <div class="rb-intro">
     <div>
       <div class="rb-kicker">Inteligência comercial · Grupo OVD</div>
-      <h2>Robô de Seleção de Produtos</h2>
-      <p>Importe o faturamento do BI, escolha a campanha e revise sugestões fundamentadas nos dados.</p>
+      <h2></h2>
+      <p>Encontre produtos para suas campanhas em poucos passos. Você escolhe os critérios, confere o resultado e exporta a seleção.</p>
     </div>
-    <div class="rb-identity">Seleção assistida por dados</div>
+    <div class="rb-identity"><span aria-hidden="true">●</span> Ferramenta de apoio à operação comercial</div>
+  </div>
+  <div class="rb-user-flow" aria-label="Etapas para gerar uma seleção">
+    <div class="rb-user-flow-item"><span>1</span><div><strong>Envie a planilha</strong><small>Base do BI</small></div></div>
+    <i aria-hidden="true"></i>
+    <div class="rb-user-flow-item"><span>2</span><div><strong>Escolha a campanha</strong><small>Tipo de ação</small></div></div>
+    <i aria-hidden="true"></i>
+    <div class="rb-user-flow-item"><span>3</span><div><strong>Defina os filtros</strong><small>Produtos desejados</small></div></div>
+    <i aria-hidden="true"></i>
+    <div class="rb-user-flow-item"><span>4</span><div><strong>Revise e exporte</strong><small>Planilha final</small></div></div>
   </div>
   <div class="rb-grid">
     <div class="rb-panel">
-      <div class="rb-title"><span class="rb-step">01</span> Base de faturamento</div>
-      <div class="rb-muted">Relatório Excel do BI do mês anterior completo. A seleção não é iniciada na importação.</div>
+      <div class="rb-title"><span class="rb-step">01</span> Primeiro, envie sua planilha</div>
+      <div class="rb-muted">Use o relatório completo do BI referente ao mês anterior. A análise começa somente depois que você clicar em “Encontrar produtos”.</div>
       <div class="rb-drop rb-upload-modern" id="rbDrop" role="button" tabindex="0" aria-label="Selecionar ou arrastar arquivo Excel" onclick="document.getElementById('rbFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('rbFile').click()}">
         <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
-        <strong>Robô de Seleção de Produtos</strong>
-        <span id="rbFileText">Arraste seu arquivo Excel até aqui ou clique para selecionar.</span>
-        <small id="rbFileDetail">.xlsx / .xls · até 20 MB · processamento no navegador</small>
+        <strong>Selecione o relatório de faturamento do BI</strong>
+        <span id="rbFileText">Arraste o arquivo para esta área ou clique para procurar no computador.</span>
+        <small id="rbFileDetail">.xlsx ou .xls · máximo de 20 MB</small>
         <button type="button" id="rbRemoveFile" class="rb-link" hidden onclick="event.stopPropagation();rbRemoveFile()">Remover arquivo</button>
       </div>
       <input type="file" id="rbFile" accept=".xlsx,.xls" onchange="rbLoadFile(event)" hidden>
-      <div class="rb-requirements"><strong>O arquivo deve conter:</strong> Item SKU, Marca, Grupo, Categoria e Fat. Líquido Período Selecionado. <span>O Item SKU pode incluir código e descrição no mesmo campo.</span></div>
-      <div class="rb-info" id="rbImportNote" role="status" aria-live="polite">A planilha deve conter Item SKU, Marca, Grupo, Categoria e Fat. Líquido Período Selecionado. O campo Item SKU pode trazer código e descrição juntos.</div>
+      <div class="rb-requirements"><strong>O que a planilha precisa ter</strong><span>Item SKU, Marca, Grupo, Categoria e pelo menos um dos campos: Fat. Líquido ou % Faturamento. O SKU pode vir junto com a descrição do produto.</span></div>
+      <div class="rb-info" id="rbImportNote" role="status" aria-live="polite">A planilha deve conter Item SKU, Marca, Grupo, Categoria e pelo menos um dos campos: Fat. Líquido ou % Faturamento. O campo Item SKU pode trazer código e descrição juntos.</div>
     </div>
     <div class="rb-panel">
-      <div class="rb-title"><span class="rb-step">02</span> Selecione o Tipo de campanha</div>
-      <div class="rb-muted">A campanha define como os produtos são agrupados e avaliados.</div>
+      <div class="rb-title"><span class="rb-step">02</span> Escolha o tipo de campanha</div>
+      <div class="rb-muted">Escolha a opção que corresponde à ação comercial que você está preparando.</div>
       <div class="rb-campaigns">
-        <button type="button" id="rbBnBtn" class="rb-campaign active" onclick="rbSetCampaign('BN')"><span class="rb-campaign-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V5h7l2 2h9v12H3z"/><path d="M7 15l3 3 6-6"/></svg></span><span><strong>Bons Negócios</strong><small>Agrupamento por grupo · faturamento dos itens selecionados</small></span></button>
-        <button type="button" id="rbOrBtn" class="rb-campaign" onclick="rbSetCampaign('OR')"><span class="rb-campaign-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg></span><span><strong>Oferta Relâmpago</strong><small>Agrupamento por grupo, categoria e marca</small></span></button>
+        <button type="button" id="rbBnBtn" class="rb-campaign active" onclick="rbSetCampaign('BN')"><span class="rb-campaign-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V5h7l2 2h9v12H3z"/><path d="M7 15l3 3 6-6"/></svg></span><span><strong>Bons Negócios</strong><small>Reúne produtos do mesmo grupo e considera o faturamento dos itens escolhidos.</small></span></button>
+        <button type="button" id="rbOrBtn" class="rb-campaign" onclick="rbSetCampaign('OR')"><span class="rb-campaign-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L5 13h6l-1 9 9-12h-6z"/></svg></span><span><strong>Oferta Relâmpago</strong><small>Reúne produtos da mesma combinação de grupo, categoria e marca.</small></span></button>
       </div>
     </div>
   </div>
   <div class="rb-panel" style="margin-top:14px">
-    <div class="rb-title"><span class="rb-step">03</span> Filtros e parâmetros</div>
-    <div class="rb-muted">Os filtros são opcionais. Nenhuma sugestão deve misturar famílias que desrespeitem a regra da campanha.</div>
-    <div class="rb-controls">
-      <div class="rb-label">Grupo<div id="rbGroup" class="rb-multi" aria-label="Filtrar por grupo"></div></div>
-      <div class="rb-label">Categoria<div id="rbCategory" class="rb-multi" aria-label="Filtrar por categoria"></div></div>
-      <div class="rb-label">Marca<div id="rbBrand" class="rb-multi" aria-label="Filtrar por marca"></div></div>
-      <label class="rb-label">Quantidade desejada<input id="rbQty" class="rb-input" type="number" min="1" step="1" value="25" oninput="rbControlsChanged()"></label>
-      <label class="rb-label">Faturamento Líquido Mínimo (R$)<input id="rbMinRevenue" class="rb-input" type="text" inputmode="decimal" placeholder="R$ 0,00 (opcional)" oninput="rbCurrencyInput(this)" onblur="rbCurrencyBlur(this)"></label>
+    <div class="rb-title"><span class="rb-step">3</span> Defina os filtros</div>
+    <div class="rb-controls rb-excel-controls">
+      <div class="rb-filter-field"><label class="rb-label" for="rbGroup">Grupo</label><div id="rbGroup" class="rb-multi" aria-label="Filtrar por grupo"></div></div>
+      <div class="rb-filter-field"><label class="rb-label" for="rbCategory">Categoria</label><div id="rbCategory" class="rb-multi" aria-label="Filtrar por categoria"></div></div>
+      <div class="rb-filter-field"><label class="rb-label" for="rbBrand">Marca</label><div id="rbBrand" class="rb-multi" aria-label="Filtrar por marca"></div></div>
+      <div class="rb-filter-field"><label class="rb-label" for="rbQty">Quantidade de produtos</label><input id="rbQty" class="rb-input" type="number" min="1" step="1" value="25" oninput="rbControlsChanged()"></div>
+      <div class="rb-filter-field rb-financial-filter"><div class="rb-filter-heading"><label class="rb-label" for="rbMinRevenue">Faturamento mínimo (R$)</label><select id="rbRevenueSort" class="rb-sort-select" aria-label="Ordenar por faturamento" onchange="rbSetSort('revenue',this.value)"><option value="">Ordenar</option><option value="desc">↓ Maior para menor</option><option value="asc">↑ Menor para maior</option></select></div><input id="rbMinRevenue" class="rb-input" type="text" inputmode="decimal" placeholder="Ex.: R$ 5.000,00" oninput="rbCurrencyInput(this)" onblur="rbCurrencyBlur(this)"></div>
+      <div class="rb-filter-field rb-financial-filter"><div class="rb-filter-heading"><label class="rb-label" for="rbMinShare">Participação mínima (%)</label><select id="rbShareSort" class="rb-sort-select" aria-label="Ordenar por participação no faturamento" onchange="rbSetSort('share',this.value)"><option value="">Ordenar</option><option value="desc">↓ Maior para menor</option><option value="asc">↑ Menor para maior</option></select></div><input id="rbMinShare" class="rb-input" type="text" inputmode="decimal" placeholder="Ex.: 0,50%" oninput="rbPercentInput(this)"></div>
     </div>
-    <section class="rb-preflight" aria-labelledby="rbPreflightHeading">
-      <div class="rb-preflight-header"><h3 id="rbPreflightHeading">Resumo da seleção</h3><span id="rbReadyLabel">Aguardando importação</span></div>
+    <section class="rb-preflight rb-order-summary" aria-labelledby="rbPreflightHeading">
+      <div class="rb-preflight-header">
+        <h3 id="rbPreflightHeading">Resumo do seu pedido</h3>
+        <span id="rbReadyLabel">Aguardando importação</span>
+      </div>
       <div class="rb-preflight-grid" aria-live="polite">
         <div><span>Campanha</span><strong id="rbSummaryCampaign">Bons Negócios</strong></div>
         <div><span>Grupo</span><strong id="rbSummaryGroup">Todos</strong></div>
         <div><span>Categoria</span><strong id="rbSummaryCategory">Todas</strong></div>
         <div><span>Marca</span><strong id="rbSummaryBrand">Todas</strong></div>
-        <div><span>Quantidade desejada</span><strong id="rbSummaryQuantity">25</strong></div>
-        <div><span>Faturamento mínimo</span><strong id="rbSummaryRevenue">Não aplicado</strong></div>
-        <div><span>Produtos após os filtros</span><strong id="rbSummaryAvailable">Importe uma base</strong></div>
+        <div><span>Quantidade</span><strong id="rbSummaryQuantity">25</strong></div>
+        <div><span>Faturamento líquido dos produtos filtrados</span><strong id="rbSummaryRevenue">Não informado</strong></div>
+        <div><span>Participação no faturamento total</span><strong id="rbSummaryShare">Não informado</strong></div>
+        <div><span>Produtos disponíveis</span><strong id="rbSummaryAvailable">Importe uma base</strong></div>
       </div>
     </section>
     <div class="rb-toolbar">
       <div><button type="button" class="rb-link" onclick="rbClearFilters()">Limpar filtros</button><span class="rb-pill" id="rbRuleLabel">BN: seleção por grupo · faturamento dos itens selecionados</span></div>
-      <button type="button" class="rb-button rb-primary" onclick="rbGenerate(false)">Gerar sugestão</button>
+      <button type="button" class="rb-button rb-primary" onclick="rbGenerate(false)">Encontrar produtos</button>
     </div>
-    <div class="rb-info" id="rbRevenueExplanation">BN: o faturamento mínimo, quando informado, é verificado nos itens selecionados.</div>
   </div>
   <div class="rb-empty" id="rbEmpty">
     <div class="rb-illustration" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></div>
-    <h3>Pronto para encontrar oportunidades</h3>
-    <p>Importe o relatório do BI, escolha a campanha e clique em <strong>Gerar sugestão</strong>.</p>
+    <h3>Sua seleção começa aqui</h3>
+    <p>Envie a planilha, escolha a campanha e defina os filtros. Depois, clique em <strong>Encontrar produtos</strong> para ver a primeira sugestão.</p>
   </div>
   <div class="rb-result-panel" id="rbResults" hidden>
     <div class="rb-banner" id="rbStatus" role="status"></div>
     <div class="rb-stats">
       <div class="rb-stat"><small>Itens selecionados</small><strong id="rbCount">0</strong></div>
       <div class="rb-stat rb-highlight"><small>Faturamento líquido selecionado</small><strong id="rbRevenue">R$ 0</strong></div>
-      <div class="rb-stat"><small id="rbQualificationLabel">Critério: faturamento dos itens</small><strong id="rbQualificationValue">R$ 0</strong><small><span id="rbRequiredRevenue">Mínimo configurável</span></small></div>
+      <div class="rb-stat"><small id="rbQualificationLabel">% Faturamento dos itens selecionados</small><strong id="rbQualificationValue">Não informado</strong><small><span id="rbRequiredRevenue">Participação somada no faturamento total</span></small></div>
       <div class="rb-stat"><small>Produtos identificados no arquivo</small><strong id="rbBaseCount">0</strong></div>
     </div>
     <div class="rb-panel">
       <div class="rb-table-top">
-        <div><h3>Produtos sugeridos</h3><p id="rbScope">Confira os SKUs antes de exportar.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rb-button" onclick="rbGenerate(true)">Indicar outra</button><button type="button" class="rb-button rb-dark" id="rbExportBtn" onclick="rbExport()">Exportar Excel</button></div>
+        <div><h3>Confira os produtos encontrados</h3><p id="rbScope">Revise os itens sugeridos. Você pode trocar, remover ou incluir produtos antes de exportar.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rb-button" onclick="rbGenerate(true)">Ver outra sugestão</button><button type="button" class="rb-button rb-dark" id="rbExportBtn" onclick="rbExport()">Baixar planilha Excel</button></div>
       </div>
-      <div class="rb-tablebox"><table><thead><tr><th>SKU</th><th>Produto</th><th>Marca</th><th>Categoria</th><th>Fat. líquido</th><th>Histórico</th><th>Ações</th></tr></thead><tbody id="rbRows"></tbody></table></div>
+      <div class="rb-tablebox"><table><thead><tr><th>SKU</th><th>Produto</th><th>Marca</th><th>Categoria</th><th>Fat. líquido</th><th>% Faturamento</th><th>Histórico</th><th>Ações</th></tr></thead><tbody id="rbRows"></tbody></table></div>
       <div class="rb-table-footer">
-        <div class="rb-add"><input class="rb-input" id="rbAddSku" placeholder="Inserir SKU da base" aria-label="SKU para adicionar"><button type="button" class="rb-button" onclick="rbAddProduct()">+ Incluir item</button></div>
-        <span class="rb-muted" style="margin:0">Substituições usam somente SKUs da base importada, respeitando a família da campanha.</span>
+        <div class="rb-add"><input class="rb-input" id="rbAddSku" placeholder="Digite um SKU da planilha" aria-label="SKU para adicionar"><button type="button" class="rb-button" onclick="rbAddProduct()">Adicionar produto</button></div>
+        <span class="rb-muted" style="margin:0">Você só pode adicionar ou substituir produtos que estejam na planilha e atendam aos filtros escolhidos.</span>
       </div>
     </div>
   </div>
   <div class="rb-panel" style="margin-top:14px" id="rbHistoryPanel">
     <div class="rb-history-head">
-      <div><div class="rb-title" style="margin:0">Histórico de produtos</div><p>Referências enviadas e seleções exportadas neste navegador.</p></div>
-      <button type="button" class="rb-button" onclick="document.getElementById('rbHistoryFile').click()">+ Importar histórico</button>
+      <div><div class="rb-title" style="margin:0">Seu histórico de seleções</div><p>Consulte produtos já utilizados e seleções exportadas neste navegador.</p></div>
+      <button type="button" class="rb-button" onclick="document.getElementById('rbHistoryFile').click()">Importar arquivo de histórico</button>
       <input id="rbHistoryFile" type="file" accept=".xlsx,.xls" hidden onchange="rbLoadHistory(event)">
     </div>
     <div class="rb-history-list" id="rbHistoryList"></div>
-    <div class="rb-history-note">Histórico armazenado neste navegador: não é compartilhado entre usuários ou computadores. A persistência corporativa e a permissão específica exigem integração com o backend do site.</div>
+    <div class="rb-history-note">O histórico fica salvo neste navegador e não é compartilhado automaticamente com outros usuários ou computadores.</div>
   </div>
 </div>
 
@@ -4306,6 +4725,9 @@ html body #page-cnpj .cnpj-map-btn:focus-visible{
 <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="18 15 12 9 6 15"></polyline></svg>
 </button>
 <div class="toast-area" id="toastArea"></div>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
 <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════
@@ -4321,24 +4743,7 @@ if (!window.supabase) {
 
 const _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-(async () => {
-  try {
-    const { data, error } = await _sb.auth.getSession();
-
-    if (error) {
-      console.error(error);
-      toast('Erro ao conectar Supabase', 'error');
-      return;
-    }
-
-    console.log('Supabase conectado');
-    toast('Supabase conectado', 'success');
-  } catch (e) {
-    console.error(e);
-    toast('Erro de conexão', 'error');
-  }
-})();
-
+// A sessão é recuperada uma única vez no bloco INIT abaixo.
 /* ═══════════════════════════════════════════════════
    TOAST
 ═══════════════════════════════════════════════════ */
@@ -4508,7 +4913,9 @@ async function doLogin() {
   form.setAttribute('aria-busy', 'true');
 
   try {
+    const loginStartedAt = performance.now();
     const { data, error } = await _sb.auth.signInWithPassword({ email, password: pass });
+    console.info('[Orbit Auth] signInWithPassword:', Math.round(performance.now() - loginStartedAt), 'ms');
     if (error) {
       console.error('Erro login Supabase:', error);
       return showMsg('Erro: ' + error.message, 'error');
@@ -4600,7 +5007,9 @@ function enterApp(email) {
       switchTab('newpassword');
     }
   });
+  const sessionStartedAt = performance.now();
   const { data: { session } } = await _sb.auth.getSession();
+  console.info('[Orbit Auth] restauração de sessão:', Math.round(performance.now() - sessionStartedAt), 'ms');
   if (session) enterApp(session.user.email);
 })();
 
@@ -6874,6 +7283,28 @@ const RB_SEED_HISTORY = [{"id": "ref-1", "campaign": "Bons Negócios", "date": "
  */
 const RB_DEFAULT_REVENUE = 300000;
 function rbMinRevenue(){const raw=rbGetElement('rbMinRevenue').value.trim();return raw ? rbNumeric(raw) : 0;}
+function rbMinShare(){
+  const raw = rbGetElement('rbMinShare')?.value.trim() || '';
+  if (!raw) return 0;
+  return rbNumeric(raw.replace('%',''));
+}
+function rbPercentInput(input){
+  let raw = input.value.replace('%','').trim();
+  if (!raw) { input.value=''; rbControlsChanged(); return; }
+  raw = raw.replace(/[^0-9,.-]/g,'').replace(',','.');
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || value > 100) {
+    input.setCustomValidity('Informe um percentual entre 0 e 100.');
+  } else {
+    input.setCustomValidity('');
+    input.value = raw.replace('.',',') + '%';
+  }
+  rbControlsChanged();
+}
+function rbShareLabel(value){
+  if (!Number.isFinite(value)) return 'Não informado';
+  return Number(value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%';
+}
 const RB_STORAGE_KEY = 'ovd_robot_history_v1';
 const RB_MAX_HISTORY_RECORDS = 60;
 const RB_MAX_FILE_SIZE = 20 * 1024 * 1024;
@@ -6885,11 +7316,18 @@ const RB_CAMPAIGNS = Object.freeze({
 const rbState = {
   source: [], file: '', campaign: 'BN', family: '',
   candidateIndex: 0, candidates: [], current: [],
-  skipped: 0, period: '', info: '', selections: {group:[],category:[],brand:[]},
+  skipped: 0, period: '', info: '', totalRevenue: 0, selections: {group:[],category:[],brand:[]}, sortBy: '', sortDirection: 'desc',
 };
 
 const rbGetElement = id => document.getElementById(id);
-const rbSumRevenue = products => products.reduce((total, product) => total + product.revenue, 0);
+const rbSumRevenue = products => products.length && products.every(product => Number.isFinite(product.revenue))
+  ? products.reduce((total, product) => total + product.revenue, 0)
+  : null;
+const rbSumShare = products => products.length && products.every(product => Number.isFinite(product.share))
+  ? products.reduce((total, product) => total + product.share, 0)
+  : null;
+const rbMoneyOrUnknown = amount => Number.isFinite(amount) ? rbMoney(amount) : 'Não informado';
+const rbShortMoneyOrUnknown = amount => Number.isFinite(amount) ? rbShortMoney(amount) : 'Não informado';
 const rbCampaignSettings = () => RB_CAMPAIGNS[rbState.campaign];
 const rbMoney = amount => new Intl.NumberFormat('pt-BR', {
   style: 'currency', currency: 'BRL', maximumFractionDigits: 2,
@@ -6976,15 +7414,23 @@ function rbFindWorkbookHeader(workbook) {
         brand: rbColumn(headers, ['marca']),
         group: rbColumn(headers, ['grupo', 'familia']),
         category: rbColumn(headers, ['categoria', 'linha']),
-        revenue: rbColumn(headers, ['fatliquidoperiodoselecionado', 'faturamentoliquido', 'fatliquido', 'receitaliquida', 'faturamento', 'receita']),
+        revenue: headers.findIndex(header => {
+          const label = String(header ?? '').trim();
+          const normalized = rbNorm(label);
+          return !label.startsWith('%') && ['fatliquidoperiodoselecionado', 'faturamentoliquido', 'fatliquido', 'receitaliquida', 'faturamento', 'receita']
+            .some(alias => normalized === alias || normalized.includes(alias));
+        }),
+        share: headers.findIndex(header => /^%\s*faturamento\s*$/i.test(String(header ?? '').trim())
+          || ['percentualfaturamento', 'participacaofaturamento', 'sharefaturamento', 'pctfaturamento'].some(alias => rbNorm(header).includes(alias))),
         description: rbColumn(headers, ['descricao', 'nomeproduto', 'produto']),
       };
-      if (['sku', 'brand', 'group', 'category', 'revenue'].every(key => columns[key] >= 0)) {
+      if (['sku', 'brand', 'group', 'category'].every(key => columns[key] >= 0)
+        && (columns.revenue >= 0 || columns.share >= 0)) {
         return { sheetName, table, headerRow, columns };
       }
     }
   }
-  throw new Error('Colunas obrigatórias não encontradas. Use o relatório do BI com Item SKU, Marca, Grupo, Categoria e Fat. Líquido Período Selecionado.');
+  throw new Error('Colunas obrigatórias não encontradas. Use o relatório do BI com Item SKU, Marca, Grupo, Categoria e pelo menos um dos campos: Fat. Líquido ou % Faturamento.');
 }
 
 function rbParseProductRow(row, columns) {
@@ -6993,12 +7439,24 @@ function rbParseProductRow(row, columns) {
   const skuAndName = originalSku.match(/^([^\s]+)\s+-\s+(.+)$/);
   const sku = (skuAndName ? skuAndName[1] : originalSku).trim().replace(/\.0$/, '');
   const name = String(row[columns.description] || (skuAndName ? skuAndName[2] : '') || sku).trim();
-  const brand = String(row[columns.brand] ?? '').trim();
-  const group = String(row[columns.group] ?? '').trim();
-  const category = String(row[columns.category] ?? '').trim();
-  const revenue = rbNumeric(row[columns.revenue]);
-  if (!sku || !brand || !group || !category || !Number.isFinite(revenue) || revenue <= 0) return null;
-  return { sku, name, brand, group, category, revenue };
+  // Padroniza espaços comuns, quebras de linha e espaços não separáveis do Excel.
+  // Isso evita que um mesmo Grupo/Categoria apareça como opções diferentes.
+  const cleanLabel = value => String(value ?? '')
+    .replace(/[\u00A0\u2007\u202F]/g, ' ')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  const brand = cleanLabel(row[columns.brand]);
+  const group = cleanLabel(row[columns.group]);
+  const category = cleanLabel(row[columns.category]);
+  const rawRevenue = columns.revenue >= 0 ? rbNumeric(row[columns.revenue]) : NaN;
+  const revenue = Number.isFinite(rawRevenue) && rawRevenue > 0 ? rawRevenue : null;
+  const rawShare = columns.share >= 0 ? String(row[columns.share] ?? '').trim() : '';
+  let share = columns.share >= 0 ? rbNumeric(rawShare.replace('%','').trim()) : NaN;
+  // Excel pode fornecer 0,0038 (fração) ou o texto "0,38%".
+  if (Number.isFinite(share) && share > 0 && share <= 1 && !rawShare.includes('%')) share *= 100;
+  if (!sku || !brand || !group || !category) return null;
+  return { sku, name, brand, group, category, revenue, share: Number.isFinite(share) && share >= 0 ? share : null };
 }
 
 function rbParseWorkbook(workbook) {
@@ -7014,13 +7472,29 @@ function rbParseWorkbook(workbook) {
     const previous = productsBySku.get(product.sku);
     if (previous) {
       duplicates++;
-      if (product.revenue > previous.revenue) productsBySku.set(product.sku, product);
+      const productScore = product.revenue ?? product.share ?? -1;
+      const previousScore = previous.revenue ?? previous.share ?? -1;
+      if (productScore > previousScore) productsBySku.set(product.sku, product);
     } else {
       productsBySku.set(product.sku, product);
     }
   }
-  if (!productsBySku.size) throw new Error('Nenhum produto com faturamento válido encontrado no relatório.');
-  return { rows: [...productsBySku.values()], duplicates, invalid, sheetName };
+  if (!productsBySku.size) throw new Error('Nenhum produto válido encontrado. Confira as colunas de SKU, Marca, Grupo e Categoria.');
+  const rows = [...productsBySku.values()];
+  const hasCompleteRevenue = rows.every(product => Number.isFinite(product.revenue));
+  const totalRevenue = hasCompleteRevenue
+    ? rows.reduce((sum, product) => sum + product.revenue, 0)
+    : null;
+  // Só calcula participação quando a planilha trouxe a coluna percentual.
+  // Se houver apenas Fat. líquido, o percentual permanece não informado.
+  if (columns.share >= 0) {
+    for (const product of rows) {
+      if (!Number.isFinite(product.share) && totalRevenue > 0 && Number.isFinite(product.revenue)) {
+        product.share = (product.revenue / totalRevenue) * 100;
+      }
+    }
+  }
+  return { rows, duplicates, invalid, sheetName, totalRevenue, hasRevenue: columns.revenue >= 0, hasShare: columns.share >= 0 };
 }
 
 function rbInvalidate() {
@@ -7038,11 +7512,11 @@ function rbSetCampaign(campaign) {
   rbGetElement('rbBnBtn').classList.toggle('active', campaign === 'BN');
   rbGetElement('rbOrBtn').classList.toggle('active', campaign === 'OR');
   rbGetElement('rbRuleLabel').textContent = campaign === 'BN'
-    ? 'BN: seleção por grupo · faturamento dos itens selecionados'
-    : 'OR: grupo + categoria + marca · faturamento do agrupamento';
+    ? 'Bons Negócios · produtos do mesmo grupo'
+    : 'Oferta Relâmpago · mesma categoria e marca dentro do grupo';
   rbGetElement('rbRevenueExplanation').textContent = campaign === 'BN'
-    ? 'BN: o faturamento mínimo, quando informado, é verificado nos itens selecionados.'
-    : 'Oferta Relâmpago: o faturamento mínimo, quando informado, é verificado na família completa Grupo + Categoria + Marca.';
+    ? 'Bons Negócios: os critérios de faturamento são opcionais e ajudam a refinar os produtos elegíveis.'
+    : 'Oferta Relâmpago: o mínimo em R$ considera o faturamento da família; o percentual filtra cada produto antes da seleção.';
   rbInvalidate();
   rbUpdateSummary();
 }
@@ -7072,11 +7546,21 @@ function rbUpdateSummary(){
   get('rbSummaryBrand').textContent = listText('brand');
   const qty = get('rbQty').value.trim();
   get('rbSummaryQuantity').textContent = qty || 'Não informada';
-  get('rbSummaryRevenue').textContent = get('rbMinRevenue').value.trim() || 'Não aplicado';
-  const count = rbFilteredBase().length;
+  // Exibe o faturamento real do conjunto que corresponde aos filtros atuais,
+  // sem confundir os totais calculados com os limites mínimos opcionais.
+  const filteredProducts = rbFilteredBase();
+  const filteredRevenue = rbSumRevenue(filteredProducts);
+  const filteredShare = rbSumShare(filteredProducts);
+  get('rbSummaryRevenue').textContent = rbState.source.length
+    ? rbMoneyOrUnknown(filteredRevenue)
+    : 'Importe uma base';
+  get('rbSummaryShare').textContent = rbState.source.length
+    ? rbShareLabel(filteredShare)
+    : 'Importe uma base';
+  const count = filteredProducts.length;
   get('rbSummaryAvailable').textContent = rbState.source.length ? count.toLocaleString('pt-BR') : 'Importe uma base';
   const ready = rbState.source.length > 0 && Number.isInteger(Number(qty)) && Number(qty) > 0;
-  get('rbReadyLabel').textContent = ready ? 'Parâmetros prontos' : (rbState.source.length ? 'Defina uma quantidade válida' : 'Aguardando importação');
+  get('rbReadyLabel').textContent = ready ? 'Tudo certo: pode gerar a sugestão' : (rbState.source.length ? 'Informe uma quantidade válida para continuar' : 'Aguardando importação');
 }
 function rbControlsChanged(){rbInvalidate();rbUpdateSummary();}
 
@@ -7088,7 +7572,7 @@ function rbUniqueSortedValues(products, field) {
 function rbRenderMulti(field, options){
   const root=rbGetElement({group:'rbGroup',category:'rbCategory',brand:'rbBrand'}[field]);
   const selected=rbState.selections[field];
-  root.innerHTML=`<div class="rb-multi-chips">${selected.map(v=>`<span class="rb-chip">${rbEsc(v)} <button type="button" data-remove="${rbEsc(v)}" aria-label="Remover ${rbEsc(v)}">×</button></span>`).join('')}<button type="button" class="rb-multi-toggle" aria-expanded="false">${selected.length ? 'Adicionar opção +' : 'Todas as opções ▾'}</button></div><div class="rb-multi-menu" hidden><input type="search" placeholder="Pesquisar..." aria-label="Pesquisar opções"><div class="rb-multi-options">${options.map(v=>`<label><input type="checkbox" value="${rbEsc(v)}" ${selected.includes(v)?'checked':''}> ${rbEsc(v)}</label>`).join('')}</div><button type="button" class="rb-multi-clear">Limpar seleção</button></div>`;
+  root.innerHTML=`<div class="rb-multi-chips">${selected.map(v=>`<span class="rb-chip">${rbEsc(v)} <button type="button" data-remove="${rbEsc(v)}" aria-label="Remover ${rbEsc(v)}">×</button></span>`).join('')}<button type="button" class="rb-multi-toggle" aria-expanded="false">${selected.length ? 'Adicionar mais +' : ({group:'Escolher grupo ▾',category:'Escolher categoria ▾',brand:'Escolher marca ▾'}[field])}</button></div><div class="rb-multi-menu" hidden><input type="search" placeholder="Digite para localizar..." aria-label="Pesquisar opções"><div class="rb-multi-options">${options.map(v=>`<label><input type="checkbox" value="${rbEsc(v)}" ${selected.includes(v)?'checked':''}> ${rbEsc(v)}</label>`).join('')}</div><button type="button" class="rb-multi-clear">Limpar seleção</button></div>`;
   const menu=root.querySelector('.rb-multi-menu');
   root.querySelector('.rb-multi-toggle').onclick=e=>{e.stopPropagation();const show=menu.hidden;document.querySelectorAll('.rb-multi-menu').forEach(m=>m.hidden=true);menu.hidden=!show;e.currentTarget.setAttribute('aria-expanded',String(show));if(show)menu.querySelector('input[type=search]').focus();};
   root.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>{rbState.selections[field]=selected.filter(v=>v!==btn.dataset.remove);rbFilterChanged();});
@@ -7097,19 +7581,47 @@ function rbRenderMulti(field, options){
   root.querySelector('input[type=search]').oninput=e=>root.querySelectorAll('.rb-multi-options label').forEach(label=>label.hidden=!rbNorm(label.textContent).includes(rbNorm(e.target.value)));
 }
 function rbRefreshSelectors(){
-  const source=rbState.source;
-  const all={group:rbUniqueSortedValues(source,'group'),category:rbUniqueSortedValues(source,'category'),brand:rbUniqueSortedValues(source,'brand')};
-  for(const field of Object.keys(all)){
-    rbState.selections[field]=rbState.selections[field].filter(v=>all[field].includes(v));
-    rbRenderMulti(field,all[field]);
-  }
+  const source = rbState.source;
+  const selectedGroups = rbState.selections.group;
+  const selectedCategories = rbState.selections.category;
+
+  // Cascata hierárquica: Grupo -> Categoria -> Marca.
+  // As opções são calculadas a partir dos próprios registros importados,
+  // nunca de listas globais independentes.
+  const groupBase = source;
+  const groupRows = selectedGroups.length
+    ? groupBase.filter(product => selectedGroups.includes(product.group))
+    : groupBase;
+  const categoryOptions = rbUniqueSortedValues(groupRows, 'category');
+
+  // Ao trocar o Grupo, descarta categorias que não pertencem mais ao escopo.
+  rbState.selections.category = selectedCategories
+    .filter(value => categoryOptions.includes(value));
+
+  const categoryRows = rbState.selections.category.length
+    ? groupRows.filter(product => rbState.selections.category.includes(product.category))
+    : groupRows;
+  const brandOptions = rbUniqueSortedValues(categoryRows, 'brand');
+
+  // Ao trocar Grupo ou Categoria, descarta marcas fora da combinação válida.
+  rbState.selections.brand = rbState.selections.brand
+    .filter(value => brandOptions.includes(value));
+
+  const groupOptions = rbUniqueSortedValues(source, 'group');
+  rbRenderMulti('group', groupOptions);
+  rbRenderMulti('category', categoryOptions);
+  rbRenderMulti('brand', brandOptions);
 }
-function rbFilterChanged(){rbRefreshSelectors();rbInvalidate();rbUpdateSummary();}
+function rbFilterChanged(){
+  rbRefreshSelectors();
+  rbInvalidate();
+  rbUpdateSummary();
+}
 function rbClearFilters(){rbState.selections={group:[],category:[],brand:[]};rbRefreshSelectors();rbInvalidate();rbUpdateSummary();}
 function rbRemoveFile(){
-  rbState.source=[];rbState.file='';rbState.skipped=0;
-  rbGetElement('rbFile').value='';rbGetElement('rbFileText').textContent='Arraste seu arquivo Excel até aqui ou clique para selecionar.';
-  rbGetElement('rbFileDetail').textContent='.xlsx / .xls · até 20 MB · processamento no navegador';
+  rbState.source=[];rbState.file='';rbState.skipped=0;rbState.totalRevenue=0;
+  rbGetElement('rbFile').value='';rbGetElement('rbFileText').textContent='Arraste o arquivo para esta área ou clique para procurar no computador.';
+  rbGetElement('rbFileDetail').textContent='.xlsx ou .xls · máximo de 20 MB';
   rbGetElement('rbRemoveFile').hidden=true;rbGetElement('rbImportNote').textContent='Nenhum arquivo carregado.';
   rbClearFilters();rbNotify('Arquivo removido.');
 }
@@ -7137,20 +7649,23 @@ async function rbLoadFile(event) {
     const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
     const parsed = rbParseWorkbook(workbook);
     rbState.source = parsed.rows;
+    rbState.totalRevenue = parsed.totalRevenue;
     rbState.file = file.name;
     rbState.skipped = parsed.invalid;
     rbGetElement('rbFileText').textContent = file.name;
     rbGetElement('rbRemoveFile').hidden = false;
     rbGetElement('rbFileDetail').textContent = `${parsed.rows.length.toLocaleString('pt-BR')} SKUs únicos · aba ${parsed.sheetName}`;
-    rbGetElement('rbImportNote').textContent = `Importação concluída: ${parsed.rows.length.toLocaleString('pt-BR')} SKUs válidos; ${parsed.duplicates} duplicados removidos; ${parsed.invalid} linhas inválidas descartadas. Confirme que o relatório é do mês anterior completo.`;
+    const revenueInfo = parsed.hasRevenue ? 'Faturamento em R$ identificado.' : 'Faturamento em R$: Não informado.';
+    const shareInfo = parsed.hasShare ? '% Faturamento identificado.' : '% Faturamento: Não informado.';
+    rbGetElement('rbImportNote').textContent = `Importação concluída: ${parsed.rows.length.toLocaleString('pt-BR')} SKUs válidos; ${parsed.duplicates} duplicados removidos; ${parsed.invalid} linhas inválidas descartadas. ${revenueInfo} ${shareInfo} Confirme que o relatório é do mês anterior completo.`;
     rbClearFilters();
-    rbNotify('Relatório importado. Clique em Gerar sugestão para iniciar a análise.');
+    rbNotify('Relatório importado.', 'success', { duration: 2200 });
   } catch (error) {
     rbState.source = [];
     rbState.file = '';
     rbInvalidate();
     rbRefreshSelectors();
-    rbGetElement('rbFileText').textContent = 'Arraste seu arquivo Excel até aqui ou clique para selecionar.';
+    rbGetElement('rbFileText').textContent = 'Arraste o arquivo para esta área ou clique para procurar no computador.';
     rbGetElement('rbRemoveFile').hidden = true;
     rbGetElement('rbFileDetail').textContent = '.xlsx / .xls · até 20 MB';
     rbGetElement('rbImportNote').textContent = 'Falha na importação: ' + (error.message || 'Não foi possível ler a planilha.');
@@ -7164,7 +7679,9 @@ async function rbLoadFile(event) {
 
 function rbFilters(){return rbState.selections;}
 function rbInFilters(product,filters=rbFilters()){
-  return ['group','category','brand'].every(field=>!filters[field].length||filters[field].includes(product[field]));
+  const dimensions = ['group','category','brand'].every(field=>!filters[field].length||filters[field].includes(product[field]));
+  const minShare = rbMinShare();
+  return dimensions && (!minShare || (Number.isFinite(minShare) && product.share + 1e-9 >= minShare));
 }
 
 function rbFilteredBase() {
@@ -7208,9 +7725,34 @@ function rbBuildCandidate(family, sorted, start, desired, groupRevenue, usedSkus
   return {
     family, items: chosen, rev: selectedRevenue, groupRevenue,
     used: previouslyUsedCount,
-    rank: selectedRevenue - previouslyUsedCount * 5000,
+    rank: (Number.isFinite(selectedRevenue) ? selectedRevenue : (rbSumShare(chosen) ?? 0))
+      - previouslyUsedCount * 5000,
     exception: false,
   };
+}
+
+function rbSetSort(field, direction) {
+  rbState.sortBy = direction ? field : '';
+  rbState.sortDirection = direction || 'desc';
+  const other = field === 'revenue' ? 'rbShareSort' : 'rbRevenueSort';
+  if (direction) rbGetElement(other).value = '';
+  rbControlsChanged();
+}
+
+function rbCompareProducts(a, b) {
+  const direction = rbState.sortDirection === 'asc' ? 1 : -1;
+  if (rbState.sortBy) {
+    const key = rbState.sortBy === 'share' ? 'share' : 'revenue';
+    const av = a[key], bv = b[key];
+    const aKnown = Number.isFinite(av), bKnown = Number.isFinite(bv);
+    if (aKnown !== bKnown) return aKnown ? -1 : 1;
+    if (aKnown && bKnown && av !== bv) return (av - bv) * direction;
+  } else {
+    const av = a.revenue ?? a.share ?? -Infinity;
+    const bv = b.revenue ?? b.share ?? -Infinity;
+    if (av !== bv) return bv - av;
+  }
+  return a.sku.localeCompare(b.sku);
 }
 
 function rbBuildCandidates(desired) {
@@ -7219,7 +7761,7 @@ function rbBuildCandidates(desired) {
   const uniqueSignatures = new Set();
   const candidates = [];
   for (const [family, products] of rbGroupProducts(rbFilteredBase())) {
-    const sorted = [...products].sort((a, b) => b.revenue - a.revenue || a.sku.localeCompare(b.sku));
+    const sorted = [...products].sort(rbCompareProducts);
     if (sorted.length < limits.minimum) continue;
     const groupRevenue = rbSumRevenue(sorted);
     if (rbState.campaign === 'OR' && groupRevenue < rbMinRevenue()) continue;
@@ -7232,6 +7774,23 @@ function rbBuildCandidates(desired) {
       uniqueSignatures.add(signature);
       candidates.push(candidate);
     }
+  }
+  if (rbState.sortBy === 'share') {
+    const direction = rbState.sortDirection === 'asc' ? 1 : -1;
+    return candidates.sort((a, b) => {
+      const av = rbSumShare(a.items), bv = rbSumShare(b.items);
+      if (Number.isFinite(av) !== Number.isFinite(bv)) return Number.isFinite(av) ? -1 : 1;
+      if (Number.isFinite(av) && Number.isFinite(bv) && av !== bv) return (av - bv) * direction;
+      return a.used - b.used || a.family.localeCompare(b.family);
+    });
+  }
+  if (rbState.sortBy === 'revenue') {
+    const direction = rbState.sortDirection === 'asc' ? 1 : -1;
+    return candidates.sort((a, b) => {
+      if (Number.isFinite(a.rev) !== Number.isFinite(b.rev)) return Number.isFinite(a.rev) ? -1 : 1;
+      if (Number.isFinite(a.rev) && Number.isFinite(b.rev) && a.rev !== b.rev) return (a.rev - b.rev) * direction;
+      return a.used - b.used || a.family.localeCompare(b.family);
+    });
   }
   return candidates.sort((a, b) => b.rank - a.rank || a.used - b.used || a.family.localeCompare(b.family));
 }
@@ -7262,6 +7821,7 @@ function rbGenerate(next) {
     return;
   }
   if (!Number.isFinite(rbMinRevenue()) || rbMinRevenue() < 0) { rbNotify('Informe um faturamento mínimo válido ou deixe o campo vazio.','warn'); return; }
+  if (!Number.isFinite(rbMinShare()) || rbMinShare() < 0 || rbMinShare() > 100) { rbNotify('Informe um percentual entre 0% e 100%, ou deixe o campo vazio.','warn'); return; }
   if (!next || !rbState.candidates.length) {
     rbState.candidates = rbBuildCandidates(desired);
     rbState.candidateIndex = 0;
@@ -7287,7 +7847,10 @@ function rbAssessment() {
   const selected = rbState.current;
   const limits = rbBounds();
   const revenue = rbSumRevenue(selected);
-  const groupRevenue = rbSumRevenue(rbFilteredBase().filter(rbIsSameFamily));
+  const share = rbSumShare(selected);
+  const groupProducts = rbFilteredBase().filter(rbIsSameFamily);
+  const groupRevenue = rbSumRevenue(groupProducts);
+  const groupShare = rbSumShare(groupProducts);
   const qualifyingRevenue = rbState.campaign === 'BN' ? revenue : groupRevenue;
   const issues = [];
   if (!selected.length) issues.push('nenhum item selecionado');
@@ -7302,7 +7865,7 @@ function rbAssessment() {
     issues.push('itens fora da família ou dos filtros');
   }
   return {
-    ok: issues.length === 0, issues, revenue, groupRevenue, qualifyingRevenue,
+    ok: issues.length === 0, issues, revenue, share, groupRevenue, groupShare, qualifyingRevenue,
     exception: false,
   };
 }
@@ -7312,12 +7875,15 @@ function rbSelectionStatus(assessment) {
     return `Seleção fora das regras: ${assessment.issues.join('; ')}. Ajuste a seleção para habilitar a exportação.`;
   }
   if (assessment.exception) {
-    return `Sugestão excepcional de BN: ${rbState.current.length} itens (abaixo do padrão de 20) e ${rbMoney(assessment.revenue)} nos itens selecionados. A decisão comercial sobre a exceção permanece manual.`;
+    return `Sugestão excepcional de BN: ${rbState.current.length} itens (abaixo do padrão de 20) e ${rbMoneyOrUnknown(assessment.revenue)} nos itens selecionados. A decisão comercial sobre a exceção permanece manual.`;
   }
+  const shareSummary = Number.isFinite(assessment.share)
+    ? ` Participação dos itens no faturamento total da planilha: ${rbShareLabel(assessment.share)}.`
+    : ' Percentual de faturamento não informado na planilha.';
   if (rbState.campaign === 'OR') {
-    return `Sugestão válida para Oferta Relâmpago: ${rbState.current.length} itens; agrupamento completo com ${rbMoney(assessment.groupRevenue)} (mínimo configurado: ${rbMoney(rbMinRevenue())}); itens selecionados somam ${rbMoney(assessment.revenue)}.`;
+    return `Sugestão válida para Oferta Relâmpago: ${rbState.current.length} itens; agrupamento completo com ${rbMoneyOrUnknown(assessment.groupRevenue)} (mínimo configurado: ${rbMoney(rbMinRevenue())}); itens selecionados somam ${rbMoneyOrUnknown(assessment.revenue)}.${shareSummary}`;
   }
-  return `Sugestão válida para Bons Negócios: ${rbState.current.length} itens e ${rbMoney(assessment.revenue)} de faturamento líquido selecionado.`;
+  return `Sugestão válida para Bons Negócios: ${rbState.current.length} itens; faturamento líquido selecionado: ${rbMoneyOrUnknown(assessment.revenue)}.${shareSummary}`;
 }
 
 function rbProductRow(product, index, usedSkus) {
@@ -7326,7 +7892,7 @@ function rbProductRow(product, index, usedSkus) {
     <td>${rbEsc(product.name)}</td>
     <td>${rbEsc(product.brand)}</td>
     <td><small>${rbEsc(product.category)}</small></td>
-    <td class="rb-money">${rbMoney(product.revenue)}</td>
+    <td class="rb-money">${rbMoneyOrUnknown(product.revenue)}</td>\n    <td>${rbShareLabel(product.share)}</td>
     <td>${usedSkus.has(product.sku) ? '<span class="rb-pill used">Já utilizado</span>' : '<span class="rb-pill">Sem registro</span>'}</td>
     <td style="white-space:nowrap">
       <button class="rb-act" onclick="rbReplaceAt(${index})" title="Substituir por outro SKU elegível">Substituir</button>
@@ -7342,12 +7908,13 @@ function rbRenderSelection() {
     .map((product, index) => rbProductRow(product, index, usedSkus))
     .join('');
   rbGetElement('rbCount').textContent = String(rbState.current.length);
-  rbGetElement('rbRevenue').textContent = rbShortMoney(assessment.revenue);
-  rbGetElement('rbQualificationLabel').textContent = rbState.campaign === 'BN'
-    ? 'Critério: faturamento dos itens' : 'Faturamento do agrupamento';
-  rbGetElement('rbQualificationValue').textContent = rbShortMoney(assessment.qualifyingRevenue);
+  rbGetElement('rbRevenue').textContent = rbShortMoneyOrUnknown(assessment.revenue);
+  rbGetElement('rbQualificationLabel').textContent = '% Faturamento dos itens selecionados';
+  rbGetElement('rbQualificationValue').textContent = rbShareLabel(assessment.share);
   rbGetElement('rbBaseCount').textContent = rbState.source.length.toLocaleString('pt-BR');
-  rbGetElement('rbRequiredRevenue').textContent = rbMinRevenue() ? `Exigido: ${rbMoney(rbMinRevenue())}` : 'Sem mínimo de faturamento';
+  rbGetElement('rbRequiredRevenue').textContent = Number.isFinite(assessment.share)
+    ? 'Participação somada no faturamento total da planilha'
+    : 'Percentual não informado na planilha';
   const first = rbState.current[0];
   const selectionText=field=>rbState.selections[field].length?rbState.selections[field].join(', '):'Todos';
   rbGetElement('rbScope').textContent=`Grupos: ${selectionText('group')} · Categorias: ${selectionText('category')} · Marcas: ${selectionText('brand')} · ${rbState.candidates.length} sugestões disponíveis`;
@@ -7367,7 +7934,7 @@ function rbReplace(sku) {
   const selectedSkus = new Set(rbState.current.map(product => product.sku));
   const replacement = rbFilteredBase()
     .filter(product => rbIsSameFamily(product) && !selectedSkus.has(product.sku))
-    .sort((a, b) => b.revenue - a.revenue)[0];
+     .sort(rbCompareProducts)[0];
   if (!replacement) { rbNotify('Não existe outro SKU elegível para substituição.', 'warn'); return; }
   rbState.current = rbState.current.map(product => product.sku === sku ? replacement : product);
   rbRenderSelection();
@@ -7384,7 +7951,7 @@ function rbAddProduct() {
   if (rbState.current.length >= rbBounds().max) {
     rbNotify(`A quantidade máxima é de ${rbBounds().max} itens.`, 'warn'); return;
   }
-  const product = rbState.source.find(item => item.sku === sku);
+  const product = rbFilteredBase().find(item => item.sku === sku);
   if (!product) { rbNotify('SKU não encontrado no relatório importado.', 'warn'); return; }
   if (!rbIsSameFamily(product) || !rbInFilters(product)) {
     rbNotify('O SKU informado não pertence à mesma família ou não corresponde aos filtros.', 'warn');
@@ -7397,49 +7964,191 @@ function rbAddProduct() {
 }
 
 function rbExportSummary(metadata, assessment) {
+  const selectedRevenue = Number.isFinite(metadata.revenue) ? metadata.revenue : 'Não informado';
+  const groupRevenue = Number.isFinite(metadata.groupRevenue) ? metadata.groupRevenue : 'Não informado';
+  const qualifyingRevenue = Number.isFinite(metadata.qualifyingRevenue) ? metadata.qualifyingRevenue : 'Não informado';
+  const selectedShare = rbSumShare(rbState.current);
+  const filters = rbState.selections;
+  const joinFilter = (values, fallback) => values.length ? values.join(' | ') : fallback;
+
   return [
-    ['Campo', 'Valor'], ['Campanha', metadata.campaign], ['Arquivo BI', metadata.file],
-    ['Data da exportação', metadata.date], ['Quantidade de itens', metadata.count],
-    ['Faturamento líquido selecionado', metadata.revenue],
-    ['Faturamento do agrupamento', metadata.groupRevenue],
-    ['Faturamento utilizado para elegibilidade', metadata.qualifyingRevenue],
+    ['RELATÓRIO DE SELEÇÃO DE PRODUTOS', ''],
+    ['Informações da análise', ''],
+    ['Campanha', metadata.campaign],
+    ['Arquivo de origem', metadata.file || 'Não informado'],
+    ['Data da exportação', metadata.date],
+    ['Quantidade de itens selecionados', metadata.count],
+    ['Faturamento líquido dos itens selecionados', selectedRevenue],
+    ['Participação dos itens no faturamento', Number.isFinite(selectedShare) ? selectedShare : 'Não informado'],
+    ['Faturamento do agrupamento', groupRevenue],
+    ['Faturamento considerado na elegibilidade', qualifyingRevenue],
     ['Critério de faturamento', rbState.campaign === 'BN' ? 'Itens selecionados' : 'Todos os SKUs do agrupamento'],
-    ['Mínimo de faturamento', rbMinRevenue()],
-    ['Exceção de quantidade', 'Não'],
-    ['Observação', 'Histórico salvo somente neste navegador; aprovação comercial não automatizada.'],
+    ['Filtros aplicados', ''],
+    ['Grupo', joinFilter(filters.group, 'Todos')],
+    ['Categoria', joinFilter(filters.category, 'Todas')],
+    ['Marca', joinFilter(filters.brand, 'Todas')],
+    ['Quantidade solicitada', rbGetElement('rbQty')?.value || 'Não informada'],
+    ['Faturamento mínimo (R$)', rbMinRevenue() > 0 ? rbMinRevenue() : 'Não aplicado'],
+    ['Participação mínima (%)', rbMinShare() > 0 ? rbMinShare() : 'Não aplicada'],
+    ['Observações', 'Dados apresentados conforme as informações disponíveis no relatório de origem.'],
   ];
 }
 
 function rbExportRows(products, campaign) {
   return products.map(product => ({
-    'SKU': product.sku, 'Produto': product.name, 'Marca': product.brand,
-    'Grupo': product.group, 'Categoria': product.category,
-    'Faturamento líquido': product.revenue, 'Campanha': campaign,
+    'SKU': product.sku,
+    'Produto': product.name,
+    'Marca': product.brand,
+    'Grupo': product.group,
+    'Categoria': product.category,
+    'Faturamento líquido (R$)': Number.isFinite(product.revenue) ? product.revenue : 'Não informado',
+    '% Faturamento': Number.isFinite(product.share) ? product.share : 'Não informado',
+    'Campanha': campaign,
   }));
+}
+
+function rbApplySheetPresentation(sheet, options = {}) {
+  const range = XLSX.utils.decode_range(sheet['!ref'] || 'A1:A1');
+  const headerRow = options.headerRow ?? 0;
+  const titleRows = options.titleRows || [];
+  const sectionRows = options.sectionRows || [];
+  const currencyColumns = new Set(options.currencyColumns || []);
+  const percentColumns = new Set(options.percentColumns || []);
+  const textColumns = new Set(options.textColumns || []);
+
+  sheet['!freeze'] = { xSplit: 0, ySplit: options.freezeRows ?? 1, topLeftCell: `A${(options.freezeRows ?? 1) + 1}`, activePane: 'bottomLeft', state: 'frozen' };
+  sheet['!sheetView'] = [{ showGridLines: false }];
+  sheet['!margins'] = { left: 0.25, right: 0.25, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 };
+
+  for (let row = range.s.r; row <= range.e.r; row++) {
+    const isTitle = titleRows.includes(row);
+    const isSection = sectionRows.includes(row);
+    const isHeader = row === headerRow;
+    for (let col = range.s.c; col <= range.e.c; col++) {
+      const address = XLSX.utils.encode_cell({ r: row, c: col });
+      const cell = sheet[address];
+      if (!cell) continue;
+
+      const style = {
+        font: { name: 'Aptos', sz: 10, color: { rgb: '243247' } },
+        alignment: { vertical: 'center', wrapText: true },
+        border: {
+          bottom: { style: 'hair', color: { rgb: 'E5EAF0' } }
+        }
+      };
+
+      if (isTitle) {
+        style.font = { name: 'Aptos Display', sz: 16, bold: true, color: { rgb: 'FFFFFF' } };
+        style.fill = { patternType: 'solid', fgColor: { rgb: '202832' } };
+        style.alignment = { vertical: 'center', horizontal: 'left' };
+      } else if (isSection) {
+        style.font = { name: 'Aptos', sz: 10, bold: true, color: { rgb: '263445' } };
+        style.fill = { patternType: 'solid', fgColor: { rgb: 'FFF4D6' } };
+      } else if (isHeader) {
+        style.font = { name: 'Aptos', sz: 10, bold: true, color: { rgb: 'FFFFFF' } };
+        style.fill = { patternType: 'solid', fgColor: { rgb: '344256' } };
+        style.alignment = { vertical: 'center', horizontal: 'left', wrapText: true };
+      } else if (row % 2 === 0) {
+        style.fill = { patternType: 'solid', fgColor: { rgb: 'F7F9FC' } };
+      }
+
+      if (currencyColumns.has(col) && typeof cell.v === 'number') {
+        cell.z = '"R$" #,##0.00';
+        style.alignment.horizontal = 'right';
+      }
+      if (percentColumns.has(col) && typeof cell.v === 'number') {
+        // Os valores são armazenados em pontos percentuais (ex.: 0,38 = 0,38%).
+        cell.z = '0.00"%"';
+        style.alignment.horizontal = 'right';
+      }
+      if (textColumns.has(col)) {
+        cell.t = 's';
+        cell.v = String(cell.v ?? '');
+        cell.z = '@';
+      }
+      cell.s = style;
+    }
+  }
+
+  sheet['!rows'] = [];
+  for (let row = range.s.r; row <= range.e.r; row++) {
+    sheet['!rows'][row] = { hpt: titleRows.includes(row) ? 30 : (sectionRows.includes(row) || row === headerRow ? 24 : 21) };
+  }
 }
 
 function rbCreateWorkbook(metadata, assessment) {
   const workbook = XLSX.utils.book_new();
   const selectedSkus = new Set(rbState.current.map(product => product.sku));
+
+  const selectedData = rbExportRows(rbState.current, metadata.campaign);
   const allProducts = rbState.source.map(product => ({
-    'SKU': product.sku, 'Produto': product.name, 'Marca': product.brand,
-    'Grupo': product.group, 'Categoria': product.category,
-    'Faturamento líquido': product.revenue,
+    'SKU': product.sku,
+    'Produto': product.name,
+    'Marca': product.brand,
+    'Grupo': product.group,
+    'Categoria': product.category,
+    'Faturamento líquido (R$)': Number.isFinite(product.revenue) ? product.revenue : 'Não informado',
+    '% Faturamento': Number.isFinite(product.share) ? product.share : 'Não informado',
     'Selecionado': selectedSkus.has(product.sku) ? 'SIM' : 'NÃO',
   }));
-  const sheets = [
-    ['Resumo', rbExportSummary(metadata, assessment), 'matrix'],
-    ['Itens selecionados', rbExportRows(rbState.current, metadata.campaign), 'objects'],
-    ['Base BI completa', allProducts, 'objects'],
+
+  // A primeira aba é a entrega principal para o comercial.
+  const selectedSheet = XLSX.utils.json_to_sheet(selectedData);
+  selectedSheet['!cols'] = [
+    { wch: 16 }, { wch: 46 }, { wch: 20 }, { wch: 52 },
+    { wch: 42 }, { wch: 23 }, { wch: 18 }, { wch: 20 }
   ];
-  for (const [name, data, format] of sheets) {
-    const sheet = format === 'matrix'
-      ? XLSX.utils.aoa_to_sheet(data)
-      : XLSX.utils.json_to_sheet(data);
-    sheet['!cols'] = [{ wch: 17 }, { wch: 43 }, { wch: 22 }, { wch: 48 },
-      { wch: 26 }, { wch: 20 }, { wch: 18 }];
-    XLSX.utils.book_append_sheet(workbook, sheet, name);
-  }
+  selectedSheet['!autofilter'] = { ref: selectedSheet['!ref'] };
+  rbApplySheetPresentation(selectedSheet, {
+    headerRow: 0, freezeRows: 1,
+    currencyColumns: [5], percentColumns: [6], textColumns: [0]
+  });
+
+  const summaryData = rbExportSummary(metadata, assessment);
+  const summarySheet = XLSX.utils.aoa_to_sheet(summaryData);
+  summarySheet['!merges'] = [
+    { s: { r: 0, c: 0 }, e: { r: 0, c: 1 } },
+    { s: { r: 1, c: 0 }, e: { r: 1, c: 1 } },
+    { s: { r: 11, c: 0 }, e: { r: 11, c: 1 } },
+  ];
+  summarySheet['!cols'] = [{ wch: 43 }, { wch: 72 }];
+  rbApplySheetPresentation(summarySheet, {
+    headerRow: -1, freezeRows: 2, titleRows: [0], sectionRows: [1, 11],
+    currencyColumns: [],
+    percentColumns: []
+  });
+  // Formata explicitamente os valores monetários do resumo.
+  [6, 8, 9, 16].forEach(row => {
+    const cell = summarySheet[`B${row + 1}`];
+    if (cell && typeof cell.v === 'number') {
+      cell.z = '"R$" #,##0.00';
+      cell.s = { ...(cell.s || {}), font: { name: 'Aptos', sz: 10, bold: true, color: { rgb: '243247' } }, alignment: { horizontal: 'right', vertical: 'center' } };
+    }
+  });
+  const shareCell = summarySheet['B8'];
+  if (shareCell && typeof shareCell.v === 'number') shareCell.z = '0.00"%"';
+
+  const baseSheet = XLSX.utils.json_to_sheet(allProducts);
+  baseSheet['!cols'] = [
+    { wch: 16 }, { wch: 46 }, { wch: 20 }, { wch: 52 },
+    { wch: 42 }, { wch: 23 }, { wch: 18 }, { wch: 14 }
+  ];
+  baseSheet['!autofilter'] = { ref: baseSheet['!ref'] };
+  rbApplySheetPresentation(baseSheet, {
+    headerRow: 0, freezeRows: 1,
+    currencyColumns: [5], percentColumns: [6], textColumns: [0]
+  });
+
+  XLSX.utils.book_append_sheet(workbook, selectedSheet, 'Itens selecionados');
+  XLSX.utils.book_append_sheet(workbook, summarySheet, 'Resumo');
+  XLSX.utils.book_append_sheet(workbook, baseSheet, 'Base BI completa');
+  workbook.Props = {
+    Title: 'Seleção de produtos — ' + metadata.campaign,
+    Subject: 'Relatório comercial de produtos selecionados',
+    Author: 'Orbit',
+    Company: 'OVD',
+    CreatedDate: new Date(),
+  };
   return workbook;
 }
 
@@ -7476,7 +8185,7 @@ function rbExport() {
   rbStoreHistory([record, ...rbSavedHistory()]);
   rbRenderHistory();
   rbRenderSelection();
-  rbNotify('Excel exportado com três abas e histórico registrado.');
+  rbNotify('Excel exportado: itens selecionados, resumo e base BI completa.');
 }
 
 function rbHistoryRecordsFromWorkbook(workbook, fileName) {
